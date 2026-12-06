@@ -1,21 +1,24 @@
-import { Archivo, Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
 
 // Same font pairing as the Wazely ERP app (erp.wazely.io): Instrument Sans
-// for text and UI, Archivo for headings. Self-hosted at build time.
-export const brandSans = Instrument_Sans({
-  subsets: ["latin"],
+// for text and UI, Archivo for headings. Both are variable fonts (SIL Open
+// Font License), Latin subset, served from this site. They are self-hosted
+// rather than loaded through next/font/google so the build never has to
+// reach Google Fonts: Turbopack fails on the font URLs Google returns for
+// Archivo ("next/font/google queries have exactly one entry").
+export const brandSans = localFont({
+  src: "./fonts/instrument-sans-latin-variable.woff2",
   display: "swap",
   variable: "--font-brand",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 
-export const brandHeading = Archivo({
-  subsets: ["latin"],
+export const brandHeading = localFont({
+  src: "./fonts/archivo-latin-variable.woff2",
   display: "swap",
   variable: "--font-heading",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 

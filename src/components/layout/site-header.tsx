@@ -38,7 +38,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
         <nav
           aria-label={layout.header.primaryNav}
-          className="hidden items-center gap-0.5 lg:flex"
+          className="hidden items-center gap-0.5 whitespace-nowrap lg:flex"
         >
           <ProductMenu
             products={navigation.products}
