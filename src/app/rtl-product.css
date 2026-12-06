@@ -1,0 +1,29 @@
+/*
+ * Right-to-left overrides for the product area. Scope every rule to
+ * [dir="rtl"] so the English pages are unchanged.
+ */
+
+/* Hero H1 (animated-hero-heading.tsx). globals.css spaces the word boxes
+   with margin-right and clears it on the last word; on RTL pages the words
+   run right to left, so the gap moves to the other side. Arabic words are
+   animated whole (.hero-word-whole) so the letters stay joined. */
+[dir="rtl"] .hero-word {
+  margin-right: 0;
+  margin-left: 0.22em;
+}
+
+[dir="rtl"] .hero-word:last-child {
+  margin-left: 0;
+}
+
+/* Side-entry scroll reveals (feature rows, cards) come in from the mirrored
+   side, so content still slides in from its own edge of the page. */
+@supports (animation-timeline: view()) {
+  [dir="rtl"] .scroll-reveal-left {
+    animation-name: scroll-reveal-right;
+  }
+
+  [dir="rtl"] .scroll-reveal-right {
+    animation-name: scroll-reveal-left;
+  }
+}

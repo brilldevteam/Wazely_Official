@@ -1,19 +1,20 @@
 import type { MetadataRoute } from "next";
 
-import { getSiteUrl } from "@/data/site";
+import { sitePages } from "@/data/pages";
+import { locales } from "@/i18n/config";
+import { absoluteUrl } from "@/lib/seo";
 
+/**
+ * Generated from src/data/pages.ts, so every new page (and its Arabic
+ * version) is listed automatically. lastmod is the date the content changed,
+ * not the build date. hreflang lives in each page's <head>, so it is not
+ * repeated here. changefreq and priority are left out: Google ignores them.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getSiteUrl();
-  const routes = [
-    { path: "/", priority: 1 },
-    { path: "/crm", priority: 0.9 },
-    { path: "/erp", priority: 0.9 },
-    { path: "/knowledge-base", priority: 0.8 },
-  ];
-
-  return routes.map(({ path, priority }) => ({
-    url: new URL(path, base).toString(),
-    changeFrequency: "monthly",
-    priority,
-  }));
+  return sitePages.flatMap((page) =>
+    locales.map((locale) => ({
+      url: absoluteUrl(page.path, locale),
+      lastModified: page.lastModified,
+    })),
+  );
 }

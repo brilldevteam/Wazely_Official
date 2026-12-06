@@ -7,7 +7,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !toEmail) {
     return NextResponse.json(
-      { error: "Contact form is not configured yet." },
+      { error: "Contact form is not configured yet.", code: "not_configured" },
       { status: 503 },
     );
   }
@@ -16,7 +16,10 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid request.", code: "invalid_request" },
+      { status: 400 },
+    );
   }
 
   const { name, email, message } = (body ?? {}) as Record<string, unknown>;
@@ -30,14 +33,14 @@ export async function POST(request: Request) {
     !message.trim()
   ) {
     return NextResponse.json(
-      { error: "Name, email, and message are all required." },
+      { error: "Name, email, and message are all required.", code: "missing_fields" },
       { status: 400 },
     );
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
-      { error: "Enter a valid email address." },
+      { error: "Enter a valid email address.", code: "invalid_email" },
       { status: 400 },
     );
   }
@@ -54,7 +57,7 @@ export async function POST(request: Request) {
 
   if (error) {
     return NextResponse.json(
-      { error: "Could not send your message. Please try again." },
+      { error: "Could not send your message. Please try again.", code: "send_failed" },
       { status: 502 },
     );
   }

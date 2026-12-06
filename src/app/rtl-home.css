@@ -1,0 +1,79 @@
+/*
+ * Right-to-left overrides for the home area. Scope every rule to
+ * [dir="rtl"] so the English pages are unchanged.
+ *
+ * The homepage styles (home-*.css, globals.css) use physical properties;
+ * these rules mirror them. Grids and flex rows already follow the page
+ * direction, so only offsets, asymmetric padding, corners and text
+ * alignment need flipping here.
+ */
+
+/* Badge: the dot sits on the start side, so the tighter padding moves too.
+   (The hero badge uses symmetric padding and needs no change.) */
+[dir="rtl"] .cl-badge {
+  padding: 0.4rem 0.6rem 0.4rem 0.85rem;
+}
+[dir="rtl"] .cl-hero-centered .cl-badge {
+  padding: 0.4rem 1rem;
+}
+
+/* Product family cards: the screenshot peeks in from the start corner and
+   bleeds off the end edge. Mirror the frame and anchor the crop to the
+   edge that bleeds. */
+[dir="rtl"] .cl-family-shot {
+  padding: 1rem 1rem 0 0;
+}
+[dir="rtl"] .cl-family-shot img {
+  object-position: top right;
+  border-right: 1px solid var(--cl-line);
+  border-left: 0;
+  border-radius: 0 8px 0 0;
+}
+[dir="rtl"] .dark .cl-family-shot img,
+.dark[dir="rtl"] .cl-family-shot img {
+  border-color: #374151;
+}
+
+/* Solutions: same peek-and-bleed framing for the product screenshots. */
+[dir="rtl"] .cl-solution-visual {
+  padding: clamp(1.2rem, 3vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem) 0 0;
+}
+[dir="rtl"] .cl-solution-visual img {
+  object-position: top right;
+  border-radius: 0 12px 0 0;
+}
+
+/* CTA banners: the wider padding belongs on the text (start) side. */
+[dir="rtl"] .cl-banner {
+  padding: 1.3rem 2rem 1.3rem 1.4rem;
+}
+@media (max-width: 640px) {
+  [dir="rtl"] .cl-banner {
+    padding: 1.4rem;
+  }
+}
+
+/* Story block: copy aligns to the start side; the staggered chat bubbles
+   step in from the right instead of the left. */
+[dir="rtl"] .cl-story {
+  text-align: right;
+}
+[dir="rtl"] .cl-story-visual li:nth-child(2) {
+  margin-left: 0;
+  margin-right: 8%;
+}
+[dir="rtl"] .cl-story-visual li:nth-child(3) {
+  margin-left: 0;
+  margin-right: 3%;
+}
+@media (max-width: 640px) {
+  [dir="rtl"] .cl-story-visual li:nth-child(n) {
+    margin-right: 0;
+  }
+}
+
+/* FAQ: question text starts on the right; the wider padding follows it. */
+[dir="rtl"] .cl-faq-item > button {
+  padding: 1.15rem 1.5rem 1.15rem 1.3rem;
+  text-align: right;
+}

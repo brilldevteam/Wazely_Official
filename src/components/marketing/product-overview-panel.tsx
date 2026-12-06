@@ -4,6 +4,9 @@ import Link from "next/link";
 import { BookDemoButton } from "@/components/marketing/book-demo-button";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
 import { Button } from "@/components/ui/button";
+import { format } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { flipInRtl } from "@/lib/utils";
 
 type ProductOverviewPanelProps = {
   id: string;
@@ -12,6 +15,7 @@ type ProductOverviewPanelProps = {
   workspaceLabel: string;
   items: readonly string[];
   productUrl: string;
+  labels: Dictionary["product"]["labels"];
 };
 
 export function ProductOverviewPanel({
@@ -21,6 +25,7 @@ export function ProductOverviewPanel({
   workspaceLabel,
   items,
   productUrl,
+  labels,
 }: ProductOverviewPanelProps) {
   return (
     <section id={id} className="section-space bg-soft scroll-mt-24">
@@ -28,9 +33,12 @@ export function ProductOverviewPanel({
         <ScrollReveal className="crm-panel grid overflow-hidden rounded-[28px] border border-emerald-200/80 bg-white lg:grid-cols-[.92fr_1.08fr]">
           <div className="p-7 sm:p-10 lg:p-14">
             <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
-              <CheckCircle2 aria-hidden="true" size={18} /> Available now
+              <CheckCircle2 aria-hidden="true" size={18} />{" "}
+              {labels.availableNow}
             </div>
-            <p className="mt-9 text-sm font-medium text-slate-500">Product</p>
+            <p className="mt-9 text-sm font-medium text-slate-500">
+              {labels.product}
+            </p>
             <h2 className="text-navy mt-2 text-[clamp(2.25rem,4vw,4.5rem)] leading-none font-semibold tracking-[-.045em]">
               {name}
             </h2>
@@ -38,13 +46,18 @@ export function ProductOverviewPanel({
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild variant="secondary" size="lg">
                 <Link href={productUrl}>
-                  Open {name} <ArrowUpRight aria-hidden="true" size={18} />
+                  {format(labels.openProduct, { name })}{" "}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={18}
+                    className={flipInRtl}
+                  />
                 </Link>
               </Button>
-              <BookDemoButton href={productUrl} />
+              <BookDemoButton href={productUrl} label={labels.tryDemo} />
             </div>
           </div>
-          <div className="crm-workspace-panel border-t border-emerald-100 bg-[linear-gradient(145deg,#f0fdfa,#f8fafc)] p-7 sm:p-10 lg:border-t-0 lg:border-l lg:p-14">
+          <div className="crm-workspace-panel border-t border-emerald-100 bg-[linear-gradient(145deg,#f0fdfa,#f8fafc)] p-7 sm:p-10 lg:border-s lg:border-t-0 lg:p-14">
             <p className="text-xs font-semibold tracking-[.18em] text-emerald-700 uppercase">
               {workspaceLabel}
             </p>

@@ -1,151 +1,58 @@
-export type PricingPlan = {
+import type { Dictionary } from "@/i18n/dictionaries";
+
+/**
+ * The single source for plan prices. /crm, /erp, /pricing, the
+ * SoftwareApplication JSON-LD and llms.txt all read these numbers, so a price
+ * change here updates every page and the structured data together.
+ * Plan names and feature lists live in the dictionaries (src/i18n).
+ */
+export const pricingCurrency = "QAR";
+
+export const crmPlanPrices = [
+  { id: "startup", price: 189 },
+  { id: "medium", price: 369, featured: true },
+  { id: "premium", price: 899 },
+] as const;
+
+export const erpPlanPrices = [
+  { id: "starter", price: 299 },
+  { id: "business", price: 599, featured: true },
+  { id: "enterprise", price: 999 },
+] as const;
+
+export type CrmPlanId = (typeof crmPlanPrices)[number]["id"];
+export type ErpPlanId = (typeof erpPlanPrices)[number]["id"];
+
+export type PlanCopy = {
   name: string;
-  price: number;
-  cadence: string;
   features: string[];
-  featured?: boolean;
   audience?: string;
   note?: string;
 };
 
-export const pricingPlans: PricingPlan[] = [
-  {
-    name: "Startup",
-    price: 189,
-    cadence: "month",
-    features: [
-      "Up to 5 user agents",
-      "Up to 20,000 conversations per month",
-      "Bulk broadcasts",
-      "1 chatbot flow",
-      "Native WhatsApp Flows",
-      "API and webhooks",
-      "Payment gateways",
-      "Google Sheets integration",
-      "WhatsApp Store",
-      "Shopify, WooCommerce, and Ecwid",
-      "Facebook and Instagram lead-ad automation",
-      "Appointment booking system",
-    ],
-  },
-  {
-    name: "Medium",
-    price: 369,
-    cadence: "month",
-    featured: true,
-    features: [
-      "20 user agents",
-      "100,000 contacts",
-      "Up to 50,000 conversations per month",
-      "20 chatbot flows",
-      "Native WhatsApp Flows",
-      "API and webhooks",
-      "Ecommerce bot included",
-      "Payment gateways",
-      "Google Sheets integration",
-      "All integrations",
-      "WhatsApp Store",
-      "Shopify, WooCommerce, and Ecwid",
-      "Facebook and Instagram lead-ad automation",
-      "Appointment booking system",
-      "ChatGPT integration",
-      "AI agent",
-      "OpenAI chat using business data",
-      "Text and voice conversation AI",
-    ],
-  },
-  {
-    name: "Premium",
-    price: 899,
-    cadence: "month",
-    features: [
-      "100 user agents",
-      "500,000 contacts",
-      "Up to 100,000 conversations per month",
-      "100 chatbot flows",
-      "Native WhatsApp Flows",
-      "1,000 free conversations",
-      "API and webhooks",
-      "Google Sheets integration",
-      "All integrations",
-      "WhatsApp Store",
-      "Shopify, WooCommerce, and Ecwid",
-      "Payment gateways",
-      "Facebook and Instagram lead-ad automation",
-      "Appointment booking system",
-      "ChatGPT integration",
-      "AI agent",
-      "OpenAI chat using business data",
-      "Text and voice conversation AI",
-      "Custom integration support",
-      "Dedicated support",
-    ],
-  },
-];
+export type PricingPlan = PlanCopy & {
+  id: string;
+  price: number;
+  featured?: boolean;
+};
 
-export const erpPricingPlans: PricingPlan[] = [
-  {
-    name: "Starter",
-    price: 299,
-    cadence: "month",
-    audience: "Small shops, service businesses, and startups",
-    features: [
-      "1 company",
-      "3 users",
-      "Sales invoices",
-      "Quotations",
-      "Customers and vendors",
-      "Products and services",
-      "Basic accounting",
-      "Basic reports",
-      "Email support",
-    ],
-  },
-  {
-    name: "Business",
-    price: 599,
-    cadence: "month",
-    featured: true,
-    audience: "Growing companies, trading businesses, and accounting teams",
-    features: [
-      "1 company",
-      "10 users",
-      "Everything in Starter",
-      "Purchase management",
-      "Double-entry accounting",
-      "Profit and Loss report",
-      "Balance Sheet",
-      "Trial Balance",
-      "Customer payments",
-      "Vendor payments",
-      "Bulk import",
-      "Document templates",
-      "Role permissions",
-      "Priority support",
-    ],
-  },
-  {
-    name: "Enterprise",
-    price: 999,
-    cadence: "month",
-    audience:
-      "Larger companies, multi-team businesses, and teams moving from manual accounting",
-    features: [
-      "Unlimited users",
-      "Multiple departments and branches",
-      "Everything in Business",
-      "HRM",
-      "CRM",
-      "Projects",
-      "POS",
-      "Assets",
-      "Contracts",
-      "AI agent and tools",
-      "Advanced reports",
-      "Custom setup support",
-      "Training session",
-      "Dedicated support",
-    ],
-    note: "Need custom modules or migration support? Contact us for a tailored plan.",
-  },
-];
+type PlanPrice = { id: string; price: number; featured?: boolean };
+
+export function buildPlans<T extends PlanPrice>(
+  prices: readonly T[],
+  copy: Record<T["id"], PlanCopy>,
+): PricingPlan[] {
+  return prices.map((plan) => ({
+    ...copy[plan.id as T["id"]],
+    id: plan.id,
+    price: plan.price,
+    featured: "featured" in plan ? plan.featured : false,
+  }));
+}
+
+/** The plans for one product, priced from this file and worded from the dictionary. */
+export function getPlans(slug: "crm" | "erp", dict: Dictionary): PricingPlan[] {
+  return slug === "crm"
+    ? buildPlans(crmPlanPrices, dict.product.pricing.crmPlans)
+    : buildPlans(erpPlanPrices, dict.product.pricing.erpPlans);
+}

@@ -291,5 +291,5 @@ html.dark .site-footer .wz-footer-cta-kicker { color: var(--pro-accent) !importa
 h1, h2, h3,
 .section-title,
 .cl-home h1, .cl-home h2, .cl-home h3,
-.video-home h1, .video-home h2, .video-home h3 { font-family: var(--font-heading), var(--font-brand), ui-sans-serif, system-ui, sans-serif; }
+.video-home h1, .video-home h2, .video-home h3 { font-family: var(--font-arabic), var(--font-heading), var(--font-brand), ui-sans-serif, system-ui, sans-serif; }
 .cl-home .cl-hero-centered h1 { letter-spacing: -.015em; }

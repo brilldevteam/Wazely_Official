@@ -6,9 +6,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { useHoverMenu } from "@/components/layout/use-hover-menu";
-import { knowledgeBaseNavigation } from "@/data/navigation";
+import type { KnowledgeBaseLink } from "@/data/navigation";
 
-export function KnowledgeBaseMenu() {
+type KnowledgeBaseMenuProps = {
+  knowledgeBases: KnowledgeBaseLink[];
+  viewAllHref: string;
+  labels: { trigger: string; viewAll: string };
+};
+
+export function KnowledgeBaseMenu({
+  knowledgeBases,
+  viewAllHref,
+  labels,
+}: KnowledgeBaseMenuProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   const hover = useHoverMenu(detailsRef);
@@ -54,7 +64,7 @@ export function KnowledgeBaseMenu() {
         onClick={hover.onSummaryClick}
         className="hover:text-navy flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
       >
-        Knowledge Base
+        {labels.trigger}
         <ChevronDown
           aria-hidden="true"
           size={14}
@@ -63,13 +73,13 @@ export function KnowledgeBaseMenu() {
       </summary>
       <div className="product-menu absolute top-full left-1/2 mt-3 w-80 -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_24px_70px_-28px_rgba(15,29,53,.45)]">
         <Link
-          href="/knowledge-base"
+          href={viewAllHref}
           onClick={closeMenu}
           className="text-teal block rounded-xl px-4 py-3 text-xs font-semibold tracking-[.12em] uppercase hover:bg-slate-50"
         >
-          View all knowledge bases
+          {labels.viewAll}
         </Link>
-        {knowledgeBaseNavigation.map((item) => (
+        {knowledgeBases.map((item) => (
           <Link
             key={item.href}
             href={item.href}

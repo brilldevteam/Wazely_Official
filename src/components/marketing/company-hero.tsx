@@ -21,18 +21,9 @@ export function CompanyHero() {
           </span>
         </div>
         <AnimatedHeroHeading
-          words={[
-            "Focused",
-            "products.",
-            "One",
-            "smarter",
-            "way",
-            "to",
-            "work.",
-          ]}
+          text="Focused products. One smarter way to work."
           gradientWord="work."
           breakBeforeWord="One"
-          ariaLabel="Focused products. One smarter way to work."
           className="text-[clamp(2.75rem,6.5vw,5.75rem)]"
         />
         <p className="hero-copy-reveal mx-auto mt-7 max-w-3xl text-[1rem] leading-7 text-balance text-slate-600">

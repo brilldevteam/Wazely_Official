@@ -5,7 +5,6 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
-import { faqItems } from "@/data/faq";
 import { cn } from "@/lib/utils";
 
 function FaqRow({
@@ -25,7 +24,7 @@ function FaqRow({
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left transition-colors hover:bg-slate-50 sm:px-8"
+        className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-start transition-colors hover:bg-slate-50 sm:px-8"
       >
         <span className="text-navy text-base font-semibold">{question}</span>
         <motion.span
@@ -58,21 +57,33 @@ function FaqRow({
   );
 }
 
-export function FaqSection() {
+type FaqSectionProps = {
+  eyebrow: string;
+  title: string;
+  items: readonly { question: string; answer: string }[];
+  id?: string;
+  className?: string;
+};
+
+export function FaqSection({
+  eyebrow,
+  title,
+  items,
+  id = "faq",
+  className = "section-space bg-white",
+}: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section-space scroll-mt-24 bg-white">
+    <section id={id} className={cn(className, "scroll-mt-24")}>
       <div className="page-shell">
         <ScrollReveal className="max-w-2xl">
-          <p className="eyebrow">Frequently asked questions</p>
-          <h2 className="section-title mt-4">
-            What people ask before they start.
-          </h2>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="section-title mt-4">{title}</h2>
         </ScrollReveal>
 
         <ScrollReveal className="mt-12 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200">
-          {faqItems.map((item, index) => (
+          {items.map((item, index) => (
             <FaqRow
               key={item.question}
               question={item.question}

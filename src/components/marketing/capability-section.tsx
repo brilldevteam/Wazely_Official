@@ -17,6 +17,8 @@ type CapabilitySectionProps = {
   items: readonly CapabilityItem[];
   showDemoButton?: boolean;
   demoHref?: string;
+  /** Localized label for the demo button. */
+  demoLabel: string;
 };
 
 export function CapabilitySection({
@@ -27,6 +29,7 @@ export function CapabilitySection({
   items,
   showDemoButton = true,
   demoHref,
+  demoLabel,
 }: CapabilitySectionProps) {
   return (
     <section id={id} className="section-space bg-soft scroll-mt-24">
@@ -39,7 +42,7 @@ export function CapabilitySection({
           </div>
           {showDemoButton ? (
             <div className="lg:-translate-y-4">
-              <BookDemoButton href={demoHref} />
+              <BookDemoButton href={demoHref} label={demoLabel} />
             </div>
           ) : null}
         </ScrollReveal>

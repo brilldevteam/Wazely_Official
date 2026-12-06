@@ -1,29 +1,42 @@
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { BookDemoButton } from "@/components/marketing/book-demo-button";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
-import { pricingPlans, type PricingPlan } from "@/data/pricing";
+import type { PricingPlan } from "@/data/pricing";
+import { format } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 
 type PricingSectionProps = {
   id?: string;
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  plans?: PricingPlan[];
+  eyebrow: string;
+  title: string;
+  description: string;
+  plans: PricingPlan[];
+  /** dict.product.pricing: currency format, cadence and card labels. */
+  labels: Dictionary["product"]["pricing"];
+  demoLabel: string;
   demoHref?: string;
+  className?: string;
+  /** Extra content inside the section, after the demo button. */
+  children?: ReactNode;
 };
 
 export function PricingSection({
   id = "pricing",
-  eyebrow = "Pricing",
-  title = "Plans that scale with your customer work.",
-  description = "Choose the monthly capacity that fits your team today, with room to grow into more agents, conversations, automation, and integrations.",
-  plans = pricingPlans,
+  eyebrow,
+  title,
+  description,
+  plans,
+  labels,
+  demoLabel,
   demoHref,
-}: PricingSectionProps = {}) {
+  className = "section-space bg-soft",
+  children,
+}: PricingSectionProps) {
   return (
-    <section id={id} className="section-space bg-soft scroll-mt-24">
+    <section id={id} className={cn(className, "scroll-mt-24")}>
       <div className="page-shell">
         <ScrollReveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
@@ -32,15 +45,15 @@ export function PricingSection({
             <p className="section-copy mt-5 max-w-2xl">{description}</p>
           </div>
           <div className="rounded-2xl border border-cyan-200 bg-cyan-50 px-5 py-4 text-sm leading-6 text-slate-700">
-            <strong className="text-navy block">Billed monthly in QAR</strong>
-            Discounts are available for yearly plans.
+            <strong className="text-navy block">{labels.billedMonthly}</strong>
+            {labels.yearlyDiscounts}
           </div>
         </ScrollReveal>
 
         <div className="scroll-reveal-stagger mt-12 grid items-stretch gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
             <article
-              key={plan.name}
+              key={plan.id}
               className={cn(
                 "pricing-card flex flex-col rounded-[26px] border border-slate-200 bg-white p-6 sm:p-8",
                 plan.featured && "pricing-card-featured border-cyan-300",
@@ -53,21 +66,22 @@ export function PricingSection({
                   </h3>
                   {plan.featured ? (
                     <span className="text-teal rounded-full bg-cyan-100 px-3 py-1 text-xs font-semibold">
-                      Most popular
+                      {labels.mostPopular}
                     </span>
                   ) : null}
                 </div>
                 {plan.audience ? (
                   <p className="mt-4 min-h-12 text-sm leading-6 text-slate-600">
-                    Best for {plan.audience}.
+                    {format(labels.bestFor, { audience: plan.audience })}
                   </p>
                 ) : null}
                 <div className="mt-7 flex items-end gap-2">
+                  {/* "QAR 189" in English, "189 ر.ق" in Arabic. */}
                   <span className="text-navy text-5xl font-semibold tracking-[-.05em]">
-                    QAR {plan.price}
+                    {format(labels.price, { price: plan.price })}
                   </span>
                   <span className="pb-1.5 text-sm text-slate-500">
-                    / {plan.cadence}
+                    / {labels.cadence}
                   </span>
                 </div>
               </div>
@@ -75,7 +89,7 @@ export function PricingSection({
               <div className="my-8 h-px bg-slate-200" />
 
               <p className="text-xs font-semibold tracking-[.16em] text-slate-500 uppercase">
-                Everything included
+                {labels.everythingIncluded}
               </p>
               <ul className="mt-5 flex-1 space-y-3">
                 {plan.features.map((feature) => (
@@ -99,8 +113,9 @@ export function PricingSection({
           ))}
         </div>
         <div className="mt-10 flex justify-center">
-          <BookDemoButton href={demoHref} />
+          <BookDemoButton href={demoHref} label={demoLabel} />
         </div>
+        {children}
       </div>
     </section>
   );

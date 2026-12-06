@@ -3,17 +3,21 @@ import Link from "next/link";
 
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
 import { Button } from "@/components/ui/button";
+import { flipInRtl } from "@/lib/utils";
 
 type KnowledgeBaseCtaProps = {
   title?: string;
   description?: string;
   href?: string;
+  /** Localized button text. Defaults to the English label. */
+  linkLabel?: string;
 };
 
 export function KnowledgeBaseCta({
   title = "Guidance for every Wazely workspace.",
   description = "Find practical help for setting up Wazely products, organizing your workspace, and keeping everyday work moving.",
   href = "/knowledge-base",
+  linkLabel = "Visit the Knowledge Base",
 }: KnowledgeBaseCtaProps = {}) {
   const external = href.startsWith("http");
 
@@ -42,8 +46,8 @@ export function KnowledgeBaseCta({
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
             >
-              Visit the Knowledge Base{" "}
-              <ArrowRight aria-hidden="true" size={17} />
+              {linkLabel}{" "}
+              <ArrowRight aria-hidden="true" size={17} className={flipInRtl} />
             </Link>
           </Button>
         </ScrollReveal>
@@ -89,7 +93,12 @@ export function FinalCta({
               className="cta-light-button text-navy border-white bg-white hover:bg-cyan-50"
             >
               <Link href={primaryHref}>
-                {primaryLabel} <ArrowUpRight aria-hidden="true" size={18} />
+                {primaryLabel}{" "}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={18}
+                  className={flipInRtl}
+                />
               </Link>
             </Button>
             <Button
@@ -99,7 +108,12 @@ export function FinalCta({
               className="border-white/55 bg-transparent text-white hover:border-white hover:bg-white/10"
             >
               <Link href={secondaryHref}>
-                {secondaryLabel} <ArrowUpRight aria-hidden="true" size={18} />
+                {secondaryLabel}{" "}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={18}
+                  className={flipInRtl}
+                />
               </Link>
             </Button>
           </div>

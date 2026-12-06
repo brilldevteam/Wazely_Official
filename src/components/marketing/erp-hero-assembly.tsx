@@ -90,7 +90,12 @@ const pieces: Piece[] = [
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
-export function ErpHeroAssembly() {
+type ErpHeroAssemblyProps = {
+  /** Localized alt text for the dashboard screenshot. */
+  imageAlt: string;
+};
+
+export function ErpHeroAssembly({ imageAlt }: ErpHeroAssemblyProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -149,8 +154,11 @@ export function ErpHeroAssembly() {
   }, []);
 
   return (
+    // The screenshot shows the left-to-right app UI, so the visual stays LTR
+    // on Arabic pages too.
     <div
       ref={rootRef}
+      dir="ltr"
       className="erp-hero-assembly relative mx-auto mt-14 max-w-[1280px] sm:mt-18"
     >
       <div className="hero-halo" aria-hidden="true" />
@@ -167,7 +175,7 @@ export function ErpHeroAssembly() {
           <div className="overflow-hidden rounded-b-[17px]">
             <Image
               src="/screenshots/erp/dashboard-base.png"
-              alt="Wazely ERP dashboard showing financial and operational activity"
+              alt={imageAlt}
               width={IMG_W}
               height={IMG_H}
               priority

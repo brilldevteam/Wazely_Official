@@ -1,0 +1,27 @@
+/*
+ * Right-to-left adjustments for the Arabic pages (html[dir="rtl"]).
+ * Keep every rule here scoped to [dir="rtl"] or :lang(ar).
+ */
+
+/* Arabic script must not be letter-spaced: negative tracking on the
+   headings breaks the joins between letters. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+
+/* Arabic needs more line height than Latin at the same size. */
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3 {
+  line-height: 1.3;
+}
+
+:lang(ar) p,
+:lang(ar) li {
+  line-height: 1.85;
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: 0.75rem;
+}
