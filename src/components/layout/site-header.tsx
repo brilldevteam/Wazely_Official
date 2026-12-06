@@ -13,7 +13,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { flipInRtl } from "@/lib/utils";
 
 const navLinkClass =
-  "hover:text-navy rounded-full px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none";
+  "whitespace-nowrap hover:text-navy rounded-full px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const { common, layout } = getDictionary(locale);
@@ -38,11 +38,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
         <nav
           aria-label={layout.header.primaryNav}
-          className="hidden items-center gap-0.5 whitespace-nowrap lg:flex"
+          className="hidden items-center gap-0.5 lg:flex"
         >
           <ProductMenu
             products={navigation.products}
             viewAllHref={navigation.productsHref}
+            pricingHref={navigation.pricingHref}
             labels={layout.productMenu}
           />
           <Link href={pricing.href} className={navLinkClass}>
@@ -63,13 +64,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher
             {...languageSwitch}
-            className="wh-theme-toggle min-h-11 inline-flex"
+            className="wh-theme-toggle inline-flex min-h-11"
           />
           <ThemeToggle
             className="wh-theme-toggle hidden lg:inline-flex"
             label={layout.header.toggleTheme}
           />
-          <div className="hidden items-center lg:flex">
+          {/* From xl only: at 1024px the full nav plus this button overflows. */}
+          <div className="hidden items-center xl:flex">
             <Link className="wh-header-primary" href={navigation.contactHref}>
               {layout.header.talkToTeam}{" "}
               <ArrowUpRight

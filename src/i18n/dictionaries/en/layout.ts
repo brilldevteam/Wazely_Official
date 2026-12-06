@@ -19,10 +19,19 @@ const enLayout = {
     trigger: "Products",
     viewAll: "View all products",
     moreOnTheWay: "More Wazely products are on the way.",
+    title: "Wazely products",
+    intro:
+      "Focused tools for customer conversations, daily operations and brand design.",
+    explore: "Explore",
+    open: "Open",
+    seePricing: "See pricing",
   },
   knowledgeBaseMenu: {
     trigger: "Knowledge Base",
     viewAll: "View all knowledge bases",
+    title: "Help and guides",
+    intro: "Step-by-step guides for setting up and using Wazely every day.",
+    openGuides: "Open guides",
   },
   tiers: {
     pro: "Pro",
@@ -32,24 +41,29 @@ const enLayout = {
     crm: {
       label: "Wazely CRM",
       description: "Customer conversations, campaigns, and automation",
+      imageAlt: "Wazely CRM dashboard",
     },
     erp: {
       label: "Wazely ERP",
       description: "Sales, finance, accounting, and operations",
+      imageAlt: "Wazely ERP dashboard",
     },
     color: {
       label: "Wazely Color",
       description: "Free AI brand color suite: palettes, boards, exports",
+      imageAlt: "Wazely Color palette generator",
     },
   },
   knowledgeBases: {
     crm: {
       label: "Wazely CRM",
       description: "Setup, WhatsApp, contacts, campaigns, and automation",
+      imageAlt: "Wazely CRM shared inbox",
     },
     erp: {
       label: "Wazely ERP",
       description: "Sales, purchases, payments, accounting, and reporting",
+      imageAlt: "Wazely ERP reports",
     },
   },
   mobile: {

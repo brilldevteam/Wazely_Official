@@ -21,10 +21,18 @@ const arLayout: Dictionary["layout"] = {
     trigger: "المنتجات",
     viewAll: "عرض جميع المنتجات",
     moreOnTheWay: "المزيد من منتجات Wazely قادم قريباً.",
+    title: "منتجات Wazely",
+    intro: "أدوات مركّزة لمحادثات العملاء والعمليات اليومية وتصميم العلامة التجارية.",
+    explore: "استكشف",
+    open: "افتح",
+    seePricing: "اطّلع على الأسعار",
   },
   knowledgeBaseMenu: {
     trigger: "مركز المعرفة",
     viewAll: "عرض جميع أدلة المساعدة",
+    title: "المساعدة والأدلة",
+    intro: "أدلة خطوة بخطوة لإعداد Wazely واستخدامه في عملك اليومي.",
+    openGuides: "افتح الأدلة",
   },
   tiers: {
     pro: "احترافي",
@@ -34,25 +42,30 @@ const arLayout: Dictionary["layout"] = {
     crm: {
       label: "Wazely CRM",
       description: "محادثات العملاء والحملات والأتمتة",
+      imageAlt: "لوحة تحكم Wazely CRM",
     },
     erp: {
       label: "Wazely ERP",
       description: "المبيعات والمالية والمحاسبة والعمليات",
+      imageAlt: "لوحة تحكم Wazely ERP",
     },
     color: {
       label: "Wazely Color",
       description:
         "أداة مجانية بالذكاء الاصطناعي لألوان علامتك: لوحات وألواح وتصدير",
+      imageAlt: "مولّد لوحات الألوان في Wazely Color",
     },
   },
   knowledgeBases: {
     crm: {
       label: "Wazely CRM",
-      description: "الإعداد وواتساب وجهات الاتصال والحملات والأتمتة",
+      description: "الإعداد وWhatsApp وجهات الاتصال والحملات والأتمتة",
+      imageAlt: "صندوق الوارد المشترك في Wazely CRM",
     },
     erp: {
       label: "Wazely ERP",
       description: "المبيعات والمشتريات والمدفوعات والمحاسبة والتقارير",
+      imageAlt: "تقارير Wazely ERP",
     },
   },
   mobile: {

@@ -8,10 +8,34 @@ import { getDictionary } from "@/i18n/dictionaries";
  * and getFooterNavigation() join the two and localize every internal path.
  */
 
+// Screenshot and background tint per product, for the header mega menu.
+// The tints match the product panels on the homepage.
 export const productNavigation = [
-  { key: "crm", tier: "pro", href: "/crm" },
-  { key: "erp", tier: "pro", href: "/erp" },
-  { key: "color", tier: "free", href: "https://color.wazely.io/" },
+  {
+    key: "crm",
+    tier: "pro",
+    href: "/crm",
+    image: { src: "/screenshots/crm-dashboard.png", width: 1672, height: 940 },
+    tint: "#eaf3ed",
+  },
+  {
+    key: "erp",
+    tier: "pro",
+    href: "/erp",
+    image: { src: "/screenshots/erp/dashboard.png", width: 1920, height: 950 },
+    tint: "#eef0f8",
+  },
+  {
+    key: "color",
+    tier: "free",
+    href: "https://color.wazely.io/",
+    image: {
+      src: "/screenshots/color-hero-light.png",
+      width: 1200,
+      height: 630,
+    },
+    tint: "#f2eaf7",
+  },
 ] as const;
 
 export const navigation = [
@@ -25,8 +49,22 @@ export const navigation = [
 export const freeToolNavigation = { href: siteConfig.colorUrl } as const;
 
 export const knowledgeBaseNavigation = [
-  { key: "crm", href: siteConfig.knowledgeBaseUrl },
-  { key: "erp", href: siteConfig.erpKnowledgeBaseUrl },
+  {
+    key: "crm",
+    href: siteConfig.knowledgeBaseUrl,
+    image: {
+      src: "/screenshots/crm-shared-inbox.png",
+      width: 1742,
+      height: 903,
+    },
+    tint: "#eaf3ed",
+  },
+  {
+    key: "erp",
+    href: siteConfig.erpKnowledgeBaseUrl,
+    image: { src: "/screenshots/erp/reports.png", width: 1920, height: 950 },
+    tint: "#eef0f8",
+  },
 ] as const;
 
 export const footerGroups = [
@@ -78,18 +116,25 @@ export const legalNavigation = [
 /** A homepage section link; NavigationLink builds the href per page. */
 export type NavigationItem = { label: string; sectionId: string };
 
+type MenuImage = { src: string; width: number; height: number; alt: string };
+
 export type ProductLink = {
   href: string;
+  external: boolean;
   label: string;
   description: string;
   tier: "pro" | "free";
   tierLabel: string;
+  image: MenuImage;
+  tint: string;
 };
 
 export type KnowledgeBaseLink = {
   href: string;
   label: string;
   description: string;
+  image: MenuImage;
+  tint: string;
 };
 
 export type FooterLink = { href: string; label: string };
@@ -100,10 +145,13 @@ export function getHeaderNavigation(locale: Locale) {
 
   const products: ProductLink[] = productNavigation.map((product) => ({
     href: localizePath(locale, product.href),
+    external: product.href.startsWith("http"),
     label: layout.products[product.key].label,
     description: layout.products[product.key].description,
     tier: product.tier,
     tierLabel: layout.tiers[product.tier],
+    image: { ...product.image, alt: layout.products[product.key].imageAlt },
+    tint: product.tint,
   }));
 
   const knowledgeBases: KnowledgeBaseLink[] = knowledgeBaseNavigation.map(
@@ -111,6 +159,8 @@ export function getHeaderNavigation(locale: Locale) {
       href: item.href,
       label: layout.knowledgeBases[item.key].label,
       description: layout.knowledgeBases[item.key].description,
+      image: { ...item.image, alt: layout.knowledgeBases[item.key].imageAlt },
+      tint: item.tint,
     }),
   );
 
@@ -133,6 +183,7 @@ export function getHeaderNavigation(locale: Locale) {
     sections,
     pages,
     productsHref: localizePath(locale, "/#products"),
+    pricingHref: localizePath(locale, "/pricing"),
     knowledgeBaseHref: localizePath(locale, "/knowledge-base"),
     contactHref: localizePath(locale, "/#contact"),
     freeTool: {
