@@ -7,6 +7,13 @@ const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 5000;
 
+const PRODUCT_LABELS: Record<string, string> = {
+  general: "General question",
+  crm: "Wazely CRM",
+  erp: "Wazely ERP",
+  color: "Wazely Color",
+};
+
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -38,7 +45,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, message } = (body ?? {}) as Record<string, unknown>;
+  const { name, email, message, product } = (body ?? {}) as Record<
+    string,
+    unknown
+  >;
 
   if (
     typeof name !== "string" ||
@@ -71,6 +81,10 @@ export async function POST(request: Request) {
 
   const cleanName = singleLine(name);
   const cleanEmail = email.trim();
+  const productLabel =
+    typeof product === "string" && Object.hasOwn(PRODUCT_LABELS, product)
+      ? PRODUCT_LABELS[product]
+      : PRODUCT_LABELS.general;
   const to = process.env.CONTACT_EMAIL || user;
 
   const transporter = nodemailer.createTransport({
@@ -86,9 +100,9 @@ export async function POST(request: Request) {
       from: `"Wazely Website" <${user}>`,
       to,
       replyTo: `"${cleanName.replace(/"/g, "")}" <${cleanEmail}>`,
-      subject: `New contact form message from ${cleanName}`,
-      text: `From: ${cleanName} <${cleanEmail}>\n\n${message}`,
-      html: `<p><strong>From:</strong> ${escapeHtml(cleanName)} &lt;${escapeHtml(cleanEmail)}&gt;</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+      subject: `[${productLabel}] New contact form message from ${cleanName}`,
+      text: `From: ${cleanName} <${cleanEmail}>\nInterested in: ${productLabel}\n\n${message}`,
+      html: `<p><strong>From:</strong> ${escapeHtml(cleanName)} &lt;${escapeHtml(cleanEmail)}&gt;<br><strong>Interested in:</strong> ${escapeHtml(productLabel)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });
   } catch (error) {
     console.error("Contact form send failed:", error);

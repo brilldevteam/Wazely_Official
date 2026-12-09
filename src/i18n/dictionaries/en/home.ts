@@ -279,7 +279,8 @@ const enHome = {
       },
       {
         category: "Wazely ERP",
-        question: "Can a quotation turn into an invoice without re-entering it?",
+        question:
+          "Can a quotation turn into an invoice without re-entering it?",
         answer:
           "Yes. In Wazely ERP, an accepted quotation converts directly into a sales invoice, keeping customer, item, and pricing details intact instead of retyping them.",
       },
@@ -330,10 +331,19 @@ const enHome = {
     emailPlaceholder: "you@company.com",
     message: "Message",
     messagePlaceholder: "How can we help?",
+    product: "I’m interested in",
+    productOptions: {
+      general: "General question",
+      crm: "Wazely CRM",
+      erp: "Wazely ERP",
+      color: "Wazely Color",
+    },
     send: "Send message",
     sending: "Sending...",
-    sentTitle: "Message sent.",
-    sentCopy: "Thanks for reaching out — we’ll get back to you soon.",
+    sentTitle: "Message sent!",
+    sentCopy:
+      "Thanks for reaching out. Our team will get back to you within one business day.",
+    sentAnother: "Send another message",
     /** Keyed by the `code` that /api/contact returns. */
     errors: {
       generic: "Something went wrong. Please try again.",
