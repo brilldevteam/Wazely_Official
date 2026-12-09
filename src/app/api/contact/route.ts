@@ -1,11 +1,27 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
+
+export const runtime = "nodejs";
+
+const MAX_NAME = 120;
+const MAX_EMAIL = 254;
+const MAX_MESSAGE = 5000;
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+// Header values must never contain line breaks (header injection).
+const singleLine = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
 
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_EMAIL;
+  const user = process.env.ZOHO_SMTP_USER;
+  const pass = process.env.ZOHO_SMTP_PASSWORD;
 
-  if (!apiKey || !toEmail) {
+  if (!user || !pass) {
     return NextResponse.json(
       { error: "Contact form is not configured yet.", code: "not_configured" },
       { status: 503 },
@@ -33,31 +49,54 @@ export async function POST(request: Request) {
     !message.trim()
   ) {
     return NextResponse.json(
-      { error: "Name, email, and message are all required.", code: "missing_fields" },
+      {
+        error: "Name, email, and message are all required.",
+        code: "missing_fields",
+      },
       { status: 400 },
     );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (
+    name.length > MAX_NAME ||
+    email.length > MAX_EMAIL ||
+    message.length > MAX_MESSAGE ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+  ) {
     return NextResponse.json(
       { error: "Enter a valid email address.", code: "invalid_email" },
       { status: 400 },
     );
   }
 
-  const resend = new Resend(apiKey);
+  const cleanName = singleLine(name);
+  const cleanEmail = email.trim();
+  const to = process.env.CONTACT_EMAIL || user;
 
-  const { error } = await resend.emails.send({
-    from: process.env.CONTACT_FROM_EMAIL ?? "Wazely Website <onboarding@resend.dev>",
-    to: toEmail,
-    replyTo: email,
-    subject: `New contact form message from ${name}`,
-    text: `From: ${name} <${email}>\n\n${message}`,
+  const transporter = nodemailer.createTransport({
+    host: process.env.ZOHO_SMTP_HOST || "smtp.zoho.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass },
   });
 
-  if (error) {
+  try {
+    await transporter.sendMail({
+      // Zoho only accepts mail sent from the authenticated mailbox (or its aliases).
+      from: `"Wazely Website" <${user}>`,
+      to,
+      replyTo: `"${cleanName.replace(/"/g, "")}" <${cleanEmail}>`,
+      subject: `New contact form message from ${cleanName}`,
+      text: `From: ${cleanName} <${cleanEmail}>\n\n${message}`,
+      html: `<p><strong>From:</strong> ${escapeHtml(cleanName)} &lt;${escapeHtml(cleanEmail)}&gt;</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+    });
+  } catch (error) {
+    console.error("Contact form send failed:", error);
     return NextResponse.json(
-      { error: "Could not send your message. Please try again.", code: "send_failed" },
+      {
+        error: "Could not send your message. Please try again.",
+        code: "send_failed",
+      },
       { status: 502 },
     );
   }
