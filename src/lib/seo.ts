@@ -58,7 +58,9 @@ export function createPageMetadata({
   absoluteTitle = false,
 }: PageMetadataOptions): Metadata {
   const url = localizePath(locale, path);
-  const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.companyName}`;
+  const fullTitle = absoluteTitle
+    ? title
+    : `${title} | ${siteConfig.companyName}`;
   const settings = localeSettings[locale];
 
   return {
@@ -113,7 +115,9 @@ export function organizationJsonLd(locale: Locale) {
     areaServed: siteConfig.targetMarketCodes.map((code) => ({
       "@type": "Country",
       identifier: code,
-      name: siteConfig.targetMarkets[siteConfig.targetMarketCodes.indexOf(code)],
+      name: siteConfig.targetMarkets[
+        siteConfig.targetMarketCodes.indexOf(code)
+      ],
     })),
     knowsLanguage: ["en", "ar"],
     contactPoint: {
@@ -123,6 +127,9 @@ export function organizationJsonLd(locale: Locale) {
       areaServed: [...siteConfig.targetMarketCodes],
       availableLanguage: ["English", "Arabic"],
     },
+    ...(siteConfig.address && {
+      address: { "@type": "PostalAddress", ...siteConfig.address },
+    }),
     sameAs: Object.values(siteConfig.socialLinks),
   };
 }
@@ -254,7 +261,9 @@ export function softwareApplicationJsonLd({
   };
 }
 
-export function faqJsonLd(items: readonly { question: string; answer: string }[]) {
+export function faqJsonLd(
+  items: readonly { question: string; answer: string }[],
+) {
   return {
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({

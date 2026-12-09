@@ -26,7 +26,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
           <div className="wz-footer-cta-actions">
             <Link
-              href={localizePath(locale, "/#contact")}
+              href={localizePath(locale, "/contact")}
               className="hv-pill hv-pill-outline"
             >
               {footer.getInTouch}

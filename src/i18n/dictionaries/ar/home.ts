@@ -124,7 +124,7 @@ const arHome: Dictionary["home"] = {
     eyebrow: "ما يمكنك فعله اليوم",
     heading: "إمكانات عبر منتجاتنا",
     copy: "بعض ما تنجزه الفرق بالفعل مع Wazely، والمزيد يُضاف مع نمو عائلة منتجاتنا.",
-    learnMore: "اعرف المزيد",
+    learnMore: "اعرف المزيد عن {title}",
     items: [
       {
         tag: "CRM",

@@ -103,7 +103,7 @@ export const footerGroups = [
     links: [
       { key: "about", href: "/about" },
       { key: "howItWorks", href: "/#how-it-works" },
-      { key: "contact", href: "/#contact" },
+      { key: "contact", href: "/contact" },
     ],
   },
 ] as const;
@@ -185,7 +185,7 @@ export function getHeaderNavigation(locale: Locale) {
     productsHref: localizePath(locale, "/#products"),
     pricingHref: localizePath(locale, "/pricing"),
     knowledgeBaseHref: localizePath(locale, "/knowledge-base"),
-    contactHref: localizePath(locale, "/#contact"),
+    contactHref: localizePath(locale, "/contact"),
     freeTool: {
       href: freeToolNavigation.href,
       label: layout.freeTool.label,

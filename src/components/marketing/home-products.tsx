@@ -251,7 +251,7 @@ export function HomeCapabilities({
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <Link href={localizePath(locale, href)} className="cl-text-link">
-                  {copy.learnMore} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
+                  {format(copy.learnMore, { title })} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
                 </Link>
               </ScrollReveal>
             );

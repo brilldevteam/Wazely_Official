@@ -28,7 +28,15 @@ export const siteConfig = {
   socialLinks: {
     facebook: "https://www.facebook.com/wazely.io",
     instagram: "https://www.instagram.com/wazely.io/",
-  },
+    // linkedin: "https://www.linkedin.com/company/<real-page>",
+  } as Record<string, string>,
+  /**
+   * Public business address for Organization JSON-LD. Leave unset until the
+   * real city and country are confirmed: never publish a guessed address.
+   * Example: { addressLocality: "Doha", addressCountry: "QA" }
+   */
+  address: undefined as
+    { addressLocality: string; addressCountry: string } | undefined,
 } as const;
 
 /**

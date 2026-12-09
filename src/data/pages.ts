@@ -8,13 +8,13 @@
  * structure, in either language.
  */
 export const sitePages = [
-  { path: "/", lastModified: "2026-12-06" },
+  { path: "/", lastModified: "2026-12-09" },
   { path: "/crm", lastModified: "2026-12-06" },
   { path: "/erp", lastModified: "2026-12-06" },
   { path: "/pricing", lastModified: "2026-12-06" },
   { path: "/knowledge-base", lastModified: "2026-12-06" },
   { path: "/about", lastModified: "2026-12-06" },
-  { path: "/contact", lastModified: "2026-12-06" },
+  { path: "/contact", lastModified: "2026-12-09" },
   { path: "/privacy", lastModified: "2026-12-06" },
   { path: "/terms", lastModified: "2026-12-06" },
 ] as const;

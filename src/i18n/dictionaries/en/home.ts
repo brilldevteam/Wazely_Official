@@ -122,7 +122,7 @@ const enHome = {
     eyebrow: "What you can do today",
     heading: "Capabilities across our products",
     copy: "A few of the things teams already do with Wazely, with more added as our product family grows.",
-    learnMore: "Learn more",
+    learnMore: "Learn more about {title}",
     /** Same order as the icons and links in home-products.tsx. */
     items: [
       {
