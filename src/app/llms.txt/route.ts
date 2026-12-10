@@ -3,7 +3,7 @@ import { getSiteUrl, siteConfig } from "@/data/site";
 import ar from "@/i18n/dictionaries/ar";
 import en from "@/i18n/dictionaries/en";
 import { absoluteUrl } from "@/lib/seo";
-import { getPlans } from "@/data/pricing";
+import { getPlans, yearlyDiscountPercent } from "@/data/pricing";
 import { getPosts } from "@/lib/blog/posts";
 
 /** Static, but refreshed every 5 minutes and whenever an admin saves a post so new posts appear. */
@@ -52,7 +52,7 @@ export async function GET() {
     "## Key facts",
     "",
     `- Countries served: ${en.common.countries.join(", ")}.`,
-    "- Billing: monthly in Qatari riyals (QAR); discounts for yearly plans.",
+    `- Billing: monthly or yearly in Qatari riyals (QAR); yearly billing saves ${yearlyDiscountPercent}%.`,
     "- Website languages: English and Arabic (Arabic pages under /ar/).",
     `- Contact: the form at ${absoluteUrl("/contact")}.`,
     "",

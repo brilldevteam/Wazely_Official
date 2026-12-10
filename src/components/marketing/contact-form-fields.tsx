@@ -8,7 +8,7 @@ import {
   Send,
   User,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -24,6 +24,25 @@ type ErrorCode = keyof ContactFormLabels["errors"];
 export function ContactFormFields({ labels }: { labels: ContactFormLabels }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // /contact?product=crm&message=... pre-fills the form, e.g. from the custom
+  // package builder on /pricing. Only known product values are accepted.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product");
+    const message = params.get("message");
+    const select = form.elements.namedItem("product") as HTMLSelectElement | null;
+    const textarea = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+    if (product && select && ["crm", "erp", "color"].includes(product)) {
+      select.value = product;
+    }
+    if (message && textarea && !textarea.value) {
+      textarea.value = message.slice(0, 2000);
+    }
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -107,6 +126,7 @@ export function ContactFormFields({ labels }: { labels: ContactFormLabels }) {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className="glow-border flex h-full flex-col rounded-[26px] border border-slate-200 bg-white p-7"
     >
