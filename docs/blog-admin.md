@@ -86,3 +86,7 @@ Local data is kept in `.local-db/` (git-ignored). `npm run db:dev` is for develo
 - All admins have the same permissions.
 - Deleted or replaced images stay in the database (they are small; clean up later if needed).
 - The cache refresh on publish is immediate for a single server (the current setup). Several app servers behind a load balancer would need a shared cache.
+
+## Starter articles
+
+`npm run blog:seed` publishes four starter articles in English and Arabic (about choosing a WhatsApp CRM, broadcast campaigns, the quotation-to-payment sales workflow, and CRM vs ERP). It is safe to run again: a post that already exists is never overwritten, so edits made in the admin are kept. The text is in `scripts/seed-data/`. The database must be UTF-8 (the default on the VPS) to store Arabic.

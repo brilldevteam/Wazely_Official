@@ -15,6 +15,8 @@ const pg = new EmbeddedPostgres({
   password: "wazely_local_only",
   port: 5433,
   persistent: true,
+  // UTF-8 is required for Arabic posts (the Windows default is WIN1252).
+  initdbFlags: ["--encoding=UTF8", "--locale=C"],
 });
 
 async function main() {

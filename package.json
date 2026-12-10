@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "db:dev": "tsx scripts/dev-db.ts",
     "db:migrate": "tsx scripts/migrate.ts",
-    "admin:create": "tsx scripts/create-admin.ts"
+    "admin:create": "tsx scripts/create-admin.ts",
+    "blog:seed": "tsx scripts/seed-posts.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
