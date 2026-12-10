@@ -20,6 +20,7 @@ const ar: Dictionary = {
 
   common: {
     pageNames: {
+      blog: "المدونة",
       home: "الرئيسية",
       pricing: "الأسعار",
       knowledgeBase: "مركز المعرفة",
@@ -55,6 +56,34 @@ const ar: Dictionary = {
       "البحرين",
       "عُمان",
     ],
+  },
+
+  blog: {
+    meta: {
+      title: "المدونة: أدلة CRM لواتساب وERP لشركات الخليج",
+      description:
+        "مقالات عملية عن CRM لواتساب وأنظمة ERP وأتمتة المبيعات وإدارة الأعمال النامية في قطر والسعودية والإمارات ودول الخليج.",
+      ogImageAlt: "مدونة Wazely",
+    },
+    eyebrow: "مدونة Wazely",
+    heading: "أفكار عملية للشركات النامية في الخليج.",
+    copy: "أدلة ومقالات عن CRM لواتساب وأنظمة ERP وأتمتة المبيعات والعمليات اليومية التي تُبقي أعمالك في تقدّم.",
+    emptyTitle: "مقالاتنا الأولى في الطريق.",
+    emptyCopy:
+      "نعمل على إعداد أدلة عملية لفرق الأعمال في الخليج. وفي هذه الأثناء، تصفّح مركز المعرفة للحصول على مساعدة حول المنتجات.",
+    emptyAction: "افتح مركز المعرفة",
+    readArticle: "اقرأ المقال",
+    minuteRead: "{minutes} د للقراءة",
+    byAuthor: "بقلم {name}",
+    publishedOn: "نُشر في {date}",
+    updatedOn: "حُدّث في {date}",
+    allArticles: "جميع المقالات",
+    articleList: "مقالات المدونة",
+    readInOtherLanguage: "Read this article in English",
+    ctaTitle: "هل تريد رؤية Wazely عملياً؟",
+    ctaCopy:
+      "أخبرنا عن فريقك وسنوضح لك كيف يناسب Wazely CRM وERP طريقة عملك.",
+    ctaAction: "احجز عرضاً توضيحياً",
   },
 
   contact: {

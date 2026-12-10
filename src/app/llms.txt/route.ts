@@ -4,15 +4,18 @@ import ar from "@/i18n/dictionaries/ar";
 import en from "@/i18n/dictionaries/en";
 import { absoluteUrl } from "@/lib/seo";
 import { getPlans } from "@/data/pricing";
+import { getPosts } from "@/lib/blog/posts";
 
-export const dynamic = "force-static";
+/** Static, but refreshed every 5 minutes and whenever an admin saves a post so new posts appear. */
+export const revalidate = 300;
 
 /**
  * /llms.txt: a plain-language summary of Wazely for AI assistants and answer
  * engines (llmstxt.org convention). Built from the same dictionaries and
  * price list as the pages, so it never drifts from what the site says.
  */
-export function GET() {
+export async function GET() {
+  const posts = await getPosts("en");
   const crmPlans = getPlans("crm", en)
     .map((plan) => `${plan.name} QAR ${plan.price}/month`)
     .join(", ");
@@ -26,6 +29,7 @@ export function GET() {
     "/erp": en.product.erp.meta.title,
     "/pricing": en.product.pricingPage.meta.title,
     "/knowledge-base": en.product.knowledgeBase.meta.title,
+    "/blog": en.blog.meta.title,
     "/about": en.about.meta.title,
     "/contact": en.contact.meta.title,
     "/privacy": en.privacy.meta.title,
@@ -67,6 +71,17 @@ export function GET() {
     `- [${ar.about.meta.title}](${absoluteUrl("/about", "ar")})`,
     `- [${ar.contact.meta.title}](${absoluteUrl("/contact", "ar")})`,
     "",
+    ...(posts.length
+      ? [
+          "## Blog articles (English)",
+          "",
+          ...posts.map(
+            (post) =>
+              `- [${post.title}](${absoluteUrl(`/blog/${post.slug}`, "en")}): ${post.excerpt}`,
+          ),
+          "",
+        ]
+      : []),
     "## Help",
     "",
     `- [Wazely CRM guides](${siteConfig.knowledgeBaseUrl})`,

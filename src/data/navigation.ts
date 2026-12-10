@@ -93,6 +93,7 @@ export const footerGroups = [
     key: "resources",
     links: [
       { key: "knowledgeBase", href: "/knowledge-base" },
+      { key: "blog", href: "/blog" },
       { key: "crmHelp", href: siteConfig.knowledgeBaseUrl },
       { key: "erpHelp", href: siteConfig.erpKnowledgeBaseUrl },
       { key: "faq", href: "/#resources" },
@@ -173,6 +174,7 @@ export function getHeaderNavigation(locale: Locale) {
   const { common } = getDictionary(locale);
   const pages = [
     { href: localizePath(locale, "/pricing"), label: common.pageNames.pricing },
+    { href: localizePath(locale, "/blog"), label: common.pageNames.blog },
     { href: localizePath(locale, "/about"), label: common.pageNames.about },
     { href: localizePath(locale, "/contact"), label: common.pageNames.contact },
   ];

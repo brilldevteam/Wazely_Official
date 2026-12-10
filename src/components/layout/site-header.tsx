@@ -18,7 +18,7 @@ const navLinkClass =
 export function SiteHeader({ locale }: { locale: Locale }) {
   const { common, layout } = getDictionary(locale);
   const navigation = getHeaderNavigation(locale);
-  const [pricing, about, contact] = navigation.pages;
+  const [pricing, blog, about, contact] = navigation.pages;
   const targetLocale: Locale = locale === "ar" ? "en" : "ar";
   const languageSwitch = {
     targetLocale,
@@ -54,6 +54,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             viewAllHref={navigation.knowledgeBaseHref}
             labels={layout.knowledgeBaseMenu}
           />
+          <Link href={blog.href} className={navLinkClass}>
+            {blog.label}
+          </Link>
           <Link href={about.href} className={navLinkClass}>
             {about.label}
           </Link>

@@ -274,6 +274,125 @@ export function faqJsonLd(
   };
 }
 
+/* Blog articles */
+
+type ArticleMetadataOptions = {
+  locale: Locale;
+  /** Locale-neutral path, e.g. "/blog/whatsapp-crm-guide". */
+  path: string;
+  title: string;
+  description: string;
+  /** Languages this article exists in, mapped to their locale-neutral path. */
+  versions: Partial<Record<Locale, string>>;
+  image?: { url: string; alt: string };
+  publishedTime: string;
+  modifiedTime: string;
+  authors?: string[];
+  tags?: string[];
+};
+
+/**
+ * Metadata for one blog article. hreflang lists only the languages that
+ * really exist for it (a missing translation must not point at a 404).
+ */
+export function createArticleMetadata({
+  locale,
+  path,
+  title,
+  description,
+  versions,
+  image,
+  publishedTime,
+  modifiedTime,
+  authors,
+  tags,
+}: ArticleMetadataOptions): Metadata {
+  const url = localizePath(locale, path);
+  const fullTitle = `${title} | ${siteConfig.companyName}`;
+  const settings = localeSettings[locale];
+
+  const languages: Record<string, string> = {};
+  for (const other of locales) {
+    const otherPath = versions[other];
+    if (otherPath) {
+      languages[localeSettings[other].htmlLang] = localizePath(other, otherPath);
+    }
+  }
+  languages["x-default"] = versions.en
+    ? localizePath("en", versions.en)
+    : localizePath(locale, path);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages },
+    robots,
+    openGraph: {
+      type: "article",
+      locale: settings.ogLocale,
+      url,
+      siteName: siteConfig.companyName,
+      title: fullTitle,
+      description,
+      publishedTime,
+      modifiedTime,
+      authors,
+      tags,
+      images: image ? [image] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: image ? [image.url] : undefined,
+    },
+  };
+}
+
+type BlogPostingOptions = {
+  locale: Locale;
+  path: string;
+  headline: string;
+  description: string;
+  image?: string;
+  datePublished: string;
+  dateModified: string;
+  authorName: string | null;
+  keywords: string[];
+};
+
+export function blogPostingJsonLd({
+  locale,
+  path,
+  headline,
+  description,
+  image,
+  datePublished,
+  dateModified,
+  authorName,
+  keywords,
+}: BlogPostingOptions) {
+  const url = absoluteUrl(path, locale);
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline,
+    description,
+    image: image ? [image] : undefined,
+    datePublished,
+    dateModified,
+    inLanguage: localeSettings[locale].htmlLang,
+    keywords: keywords.length ? keywords.join(", ") : undefined,
+    author: authorName
+      ? { "@type": "Person", name: authorName }
+      : { "@id": organizationId },
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+  };
+}
+
 /** Wraps nodes in a single @graph document. */
 export function graph(...nodes: Record<string, unknown>[]) {
   return { "@context": "https://schema.org", "@graph": nodes };

@@ -13,6 +13,8 @@ export const sitePages = [
   { path: "/erp", lastModified: "2026-12-06" },
   { path: "/pricing", lastModified: "2026-12-06" },
   { path: "/knowledge-base", lastModified: "2026-12-06" },
+  // lastModified is a floor: the sitemap uses the newest post date instead.
+  { path: "/blog", lastModified: "2026-12-10" },
   { path: "/about", lastModified: "2026-12-06" },
   { path: "/contact", lastModified: "2026-12-09" },
   { path: "/privacy", lastModified: "2026-12-06" },

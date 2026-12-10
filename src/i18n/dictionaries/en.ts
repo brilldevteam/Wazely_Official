@@ -21,6 +21,7 @@ const en = {
 
   common: {
     pageNames: {
+      blog: "Blog",
       home: "Home",
       pricing: "Pricing",
       knowledgeBase: "Knowledge Base",
@@ -57,6 +58,34 @@ const en = {
       "Bahrain",
       "Oman",
     ],
+  },
+
+  blog: {
+    meta: {
+      title: "Blog: WhatsApp CRM and ERP guides for GCC businesses",
+      description:
+        "Practical articles on WhatsApp CRM, ERP, sales automation, and running a growing business in Qatar, Saudi Arabia, the UAE and the GCC.",
+      ogImageAlt: "The Wazely blog",
+    },
+    eyebrow: "Wazely Blog",
+    heading: "Practical ideas for growing GCC businesses.",
+    copy: "Guides and articles on WhatsApp CRM, ERP, sales automation, and the everyday operations that keep a growing business moving.",
+    emptyTitle: "Our first articles are on the way.",
+    emptyCopy:
+      "We are preparing practical guides for GCC teams. In the meantime, explore the Knowledge Base for product help.",
+    emptyAction: "Open the Knowledge Base",
+    readArticle: "Read article",
+    minuteRead: "{minutes} min read",
+    byAuthor: "By {name}",
+    publishedOn: "Published {date}",
+    updatedOn: "Updated {date}",
+    allArticles: "All articles",
+    articleList: "Blog articles",
+    readInOtherLanguage: "اقرأ هذا المقال بالعربية",
+    ctaTitle: "Ready to see Wazely in action?",
+    ctaCopy:
+      "Tell us about your team and we will show you how Wazely CRM and ERP fit your workflow.",
+    ctaAction: "Book a demo",
   },
 
   contact: {

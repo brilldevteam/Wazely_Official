@@ -102,6 +102,7 @@ const arLayout: Dictionary["layout"] = {
       businessOperations: "عمليات الأعمال",
       brandAndDesign: "العلامة التجارية والتصميم",
       colorToolkit: "أدوات ألوان العلامة بالذكاء الاصطناعي",
+      blog: "المدونة",
       knowledgeBase: "مركز المعرفة",
       crmHelp: "مركز مساعدة CRM",
       erpHelp: "مركز مساعدة ERP",

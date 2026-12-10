@@ -33,7 +33,11 @@ export function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const pathname = usePathname();
   const { path } = splitLocaleFromPath(pathname ?? "/");
-  const href = localizePath(targetLocale, path);
+  // Blog articles are written per language and slugs differ, so the same slug
+  // may not exist in the other language. Send visitors to that language's blog
+  // index; an article links to its own translation when one exists.
+  const switchPath = path.startsWith("/blog/") ? "/blog" : path;
+  const href = localizePath(targetLocale, switchPath);
   const { htmlLang } = localeSettings[targetLocale];
 
   return (

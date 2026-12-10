@@ -100,6 +100,7 @@ const enLayout = {
       businessOperations: "Business operations",
       brandAndDesign: "Brand and design",
       colorToolkit: "AI brand color toolkit",
+      blog: "Blog",
       knowledgeBase: "Knowledge Base",
       crmHelp: "CRM help center",
       erpHelp: "ERP help center",
