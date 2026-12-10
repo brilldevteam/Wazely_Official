@@ -21,6 +21,7 @@ const arLayout: Dictionary["layout"] = {
     trigger: "المنتجات",
     viewAll: "عرض جميع المنتجات",
     moreOnTheWay: "المزيد من منتجات Wazely قادم قريباً.",
+    comingSoon: "قريباً",
     title: "منتجات Wazely",
     intro: "أدوات مركّزة لمحادثات العملاء والعمليات اليومية وتصميم العلامة التجارية.",
     explore: "استكشف",

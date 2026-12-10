@@ -19,6 +19,7 @@ const enLayout = {
     trigger: "Products",
     viewAll: "View all products",
     moreOnTheWay: "More Wazely products are on the way.",
+    comingSoon: "Coming soon",
     title: "Wazely products",
     intro:
       "Focused tools for customer conversations, daily operations and brand design.",

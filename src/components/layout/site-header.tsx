@@ -18,7 +18,7 @@ const navLinkClass =
 export function SiteHeader({ locale }: { locale: Locale }) {
   const { common, layout } = getDictionary(locale);
   const navigation = getHeaderNavigation(locale);
-  const [pricing, blog, about, contact] = navigation.pages;
+  const [pricing, contact] = navigation.pages;
   const targetLocale: Locale = locale === "ar" ? "en" : "ar";
   const languageSwitch = {
     targetLocale,
@@ -54,12 +54,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             viewAllHref={navigation.knowledgeBaseHref}
             labels={layout.knowledgeBaseMenu}
           />
-          <Link href={blog.href} className={navLinkClass}>
-            {blog.label}
-          </Link>
-          <Link href={about.href} className={navLinkClass}>
-            {about.label}
-          </Link>
           <Link href={contact.href} className={navLinkClass}>
             {contact.label}
           </Link>
@@ -91,7 +85,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <MobileNavigation
             locale={locale}
             navigation={navigation}
-            labels={{ ...layout.mobile, talkToTeam: layout.header.talkToTeam }}
+            labels={{
+              ...layout.mobile,
+              talkToTeam: layout.header.talkToTeam,
+              comingSoon: layout.productMenu.comingSoon,
+              moreOnTheWay: layout.productMenu.moreOnTheWay,
+            }}
             languageSwitch={languageSwitch}
           />
         </div>

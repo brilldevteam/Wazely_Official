@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
@@ -27,6 +27,8 @@ type MobileNavigationProps = {
     navLabel: string;
     products: string;
     viewAllProducts: string;
+    comingSoon: string;
+    moreOnTheWay: string;
     knowledgeBase: string;
     talkToTeam: string;
   };
@@ -152,6 +154,19 @@ export function MobileNavigation({
                   </div>
                 );
               })}
+              <div className="mt-3 flex items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-3 dark:border-white/20 dark:bg-white/5">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-200/70 text-slate-500 dark:bg-white/10 dark:text-slate-300">
+                  <Sparkles aria-hidden="true" size={20} />
+                </span>
+                <span className="min-w-0">
+                  <span className="text-navy block text-base font-semibold">
+                    {labels.comingSoon}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-5 text-slate-500 dark:text-slate-300">
+                    {labels.moreOnTheWay}
+                  </span>
+                </span>
+              </div>
               <Link
                 href={navigation.productsHref}
                 onClick={() => setOpen(false)}
