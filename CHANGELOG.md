@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Flaticon animated icons for the homepage hero, with visible author credit and
+  static alternatives for visitors who prefer reduced motion.
+- A redesigned homepage with solution stories for CRM, ERP, and Wazely Color,
+  illustrated product rows, a consultation callout, and clearly labeled sample
+  testimonials.
+- New product illustrations used by the homepage product family section.
 - Separate Wazely CRM and Wazely ERP destinations in the desktop and mobile
   Knowledge Base navigation, with descriptive product-specific menu entries.
 - A responsive "Coming soon" card that previews the next Wazely product in
@@ -40,6 +46,11 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Homepage navigation, contact form presentation, and section typography now
+  follow the updated Wazely design; the main header remains visible above the
+  sticky solution tabs while visitors scroll or switch sections.
+- The homepage now moves from the four-step process directly into the FAQ,
+  consultation callout, testimonials, and contact section.
 - Wazely Color product previews now use the light ChromaForge hero artwork
   across the homepage hero strip and product catalog, served from a new asset
   URL so deployed sites do not reuse the previous dark preview from cache.
@@ -74,6 +85,31 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Centered the mobile proof and product rows around their widest content,
+  aligned the product illustrations and icon tiles, and tightened the gap
+  before the proof section.
+- Applied a logo-inspired purple dark theme throughout the homepage, including
+  the hero, solution stories, testimonials, and contact form.
+- Slowed the mobile navigation drawer and backdrop animation.
+- Matched the sticky solution tabs to the live mobile header height.
+- Increased the mobile gap above the solution tabs and stabilized the hero
+  and solution heights as mobile browser controls expand and collapse.
+- Prevented accidental text selection when swiping over the solutions heading.
+- Mobile solution tabs now scroll naturally into view from below before
+  sticking beneath the main header, without appearing suddenly at the top.
+- Centered the visible icon-and-copy column within each mobile proof row,
+  keeping the dividers and row content aligned to the same section center.
+- The Wazely symbol keeps its color in the dark header while the wordmark
+  switches to white; the mobile theme control now sits beside the menu button.
+- Mobile solution tabs now expand only the active section label while keeping
+  the other two as icon buttons, updating as each story reaches the sticky tabs.
+- Centered the three homepage proof highlights as a consistent column on mobile.
+- Dark-mode navigation now keeps the logo, links, mobile menu button, and
+  desktop appearance toggle visible against the header.
+- The homepage contact form stays visually integrated with its light card in
+  dark mode, without a contrasting inner panel or stray border.
+- Solution tab links account for the height of both navigation bars, so each
+  selected story begins below them.
 - Scroll reveal motion now uses a consistent Intersection Observer fallback,
   ensuring all three CRM and all three ERP feature showcases animate when they
   enter the viewport even without full CSS scroll-timeline support.
