@@ -25,6 +25,31 @@ const enLayout = {
     explore: "Explore",
     open: "Open",
     seePricing: "See pricing",
+    allProducts: "All products",
+    categories: "Product categories",
+    searchLabel: "Search products",
+    searchPlaceholder: "I’m looking for…",
+    noResults: "No products match your search.",
+    results: "Search results",
+    resultCount: "{count} products",
+  },
+  productCategories: {
+    conversations: {
+      label: "Customer conversations",
+      description: "Talk to customers on WhatsApp, run campaigns and automate replies.",
+    },
+    operations: {
+      label: "Business operations",
+      description: "Sales, finance, accounting and daily operations in one system.",
+    },
+    brand: {
+      label: "Brand and design",
+      description: "Free tools to build and export your brand colors.",
+    },
+  },
+  badges: {
+    new: "New",
+    soon: "Coming soon",
   },
   knowledgeBaseMenu: {
     trigger: "Knowledge Base",
@@ -73,6 +98,7 @@ const enLayout = {
     description: "Navigate the Wazely website.",
     navLabel: "Mobile navigation",
     products: "Products",
+    viewAllProducts: "View all products",
     knowledgeBase: "Knowledge Base",
   },
   footer: {

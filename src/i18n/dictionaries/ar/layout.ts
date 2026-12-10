@@ -26,6 +26,31 @@ const arLayout: Dictionary["layout"] = {
     explore: "استكشف",
     open: "افتح",
     seePricing: "اطّلع على الأسعار",
+    allProducts: "جميع المنتجات",
+    categories: "فئات المنتجات",
+    searchLabel: "ابحث في المنتجات",
+    searchPlaceholder: "أبحث عن…",
+    noResults: "لا توجد منتجات مطابقة لبحثك.",
+    results: "نتائج البحث",
+    resultCount: "{count} منتجات",
+  },
+  productCategories: {
+    conversations: {
+      label: "محادثات العملاء",
+      description: "تحدّث مع عملائك عبر WhatsApp ونفّذ الحملات وأتمت الردود.",
+    },
+    operations: {
+      label: "عمليات الأعمال",
+      description: "المبيعات والمالية والمحاسبة والعمليات اليومية في نظام واحد.",
+    },
+    brand: {
+      label: "العلامة التجارية والتصميم",
+      description: "أدوات مجانية لبناء ألوان علامتك وتصديرها.",
+    },
+  },
+  badges: {
+    new: "جديد",
+    soon: "قريباً",
   },
   knowledgeBaseMenu: {
     trigger: "مركز المعرفة",
@@ -75,6 +100,7 @@ const arLayout: Dictionary["layout"] = {
     description: "تصفّح موقع Wazely.",
     navLabel: "قائمة الجوال",
     products: "المنتجات",
+    viewAllProducts: "عرض جميع المنتجات",
     knowledgeBase: "مركز المعرفة",
   },
   footer: {

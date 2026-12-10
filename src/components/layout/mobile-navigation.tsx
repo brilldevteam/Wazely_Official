@@ -1,15 +1,20 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import type { HeaderNavigation } from "@/data/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import {
+  accentClasses,
+  catalogIcons,
+  ProductBadges,
+} from "@/components/layout/product-menu";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { flipInRtl } from "@/lib/utils";
+import { cn, flipInRtl } from "@/lib/utils";
 
 type MobileNavigationProps = {
   locale: Locale;
@@ -21,6 +26,7 @@ type MobileNavigationProps = {
     description: string;
     navLabel: string;
     products: string;
+    viewAllProducts: string;
     knowledgeBase: string;
     talkToTeam: string;
   };
@@ -37,6 +43,8 @@ export function MobileNavigation({
   languageSwitch,
 }: MobileNavigationProps) {
   const [open, setOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsPanelId = useId();
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -53,7 +61,7 @@ export function MobileNavigation({
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="bg-navy/35 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in fixed inset-0 z-50 backdrop-blur-sm" />
-        <Dialog.Content className="theme-sheet data-[state=closed]:animate-slide-out data-[state=open]:animate-slide-in fixed inset-y-0 inset-e-0 z-50 flex w-[min(92vw,390px)] flex-col bg-white p-6 shadow-2xl outline-none">
+        <Dialog.Content className="theme-sheet data-[state=closed]:animate-slide-out data-[state=open]:animate-slide-in fixed inset-y-0 inset-e-0 z-50 flex w-[min(92vw,390px)] flex-col overflow-y-auto bg-white p-6 shadow-2xl outline-none">
           <div className="flex items-center justify-between">
             <Dialog.Title className="text-navy text-lg font-semibold">
               {labels.title}
@@ -81,32 +89,78 @@ export function MobileNavigation({
             {labels.description}
           </Dialog.Description>
           <nav aria-label={labels.navLabel} className="mt-8 flex flex-col">
-            <Link
-              href={navigation.productsHref}
-              onClick={() => setOpen(false)}
-              className="text-teal flex min-h-11 items-center text-xs font-semibold tracking-[.14em] uppercase"
+            <button
+              type="button"
+              aria-expanded={productsOpen}
+              aria-controls={productsPanelId}
+              onClick={() => setProductsOpen((value) => !value)}
+              className="text-navy hover:text-teal flex min-h-13 w-full items-center justify-between gap-3 border-b border-slate-200 text-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              {labels.products}
-            </Link>
-            {navigation.products.map((product) => (
+              <span>{labels.products}</span>
+              <ChevronDown
+                aria-hidden="true"
+                size={20}
+                className={cn(
+                  "transition-transform",
+                  productsOpen && "rotate-180",
+                )}
+              />
+            </button>
+            <div id={productsPanelId} hidden={!productsOpen} className="pb-2">
+              {navigation.productCategories.map((category) => {
+                const items = navigation.products.filter(
+                  (product) => product.category === category.key,
+                );
+                if (items.length === 0) return null;
+                return (
+                  <div key={category.key} role="group" aria-label={category.label}>
+                    <p className="text-teal pt-4 pb-1 text-xs font-semibold tracking-[.14em] uppercase">
+                      {category.label}
+                    </p>
+                    {items.map((product) => {
+                      const Icon = catalogIcons[product.icon];
+                      return (
+                        <Link
+                          key={product.key}
+                          href={product.href}
+                          {...(product.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-14 items-center gap-3 rounded-xl py-2 transition-colors focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        >
+                          <span
+                            className={cn(
+                              "flex size-10 shrink-0 items-center justify-center rounded-xl",
+                              accentClasses[product.accent],
+                            )}
+                          >
+                            <Icon aria-hidden="true" size={20} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="text-navy flex flex-wrap items-center gap-2 text-base font-semibold">
+                              {product.label}
+                              <ProductBadges product={product} />
+                            </span>
+                            <span className="mt-0.5 block text-[13px] leading-5 text-slate-500 dark:text-slate-300">
+                              {product.description}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                );
+              })}
               <Link
-                key={product.href}
-                href={product.href}
+                href={navigation.productsHref}
                 onClick={() => setOpen(false)}
-                className="text-navy hover:text-teal flex min-h-13 items-center justify-between gap-3 border-b border-slate-200 ps-4 text-lg font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-teal mt-2 flex min-h-11 items-center gap-1.5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
               >
-                <span>{product.label}</span>
-                <span
-                  className={
-                    product.tier === "pro"
-                      ? "rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-white dark:bg-white dark:text-slate-900"
-                      : "rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-semibold text-teal-700 dark:bg-teal-900 dark:text-teal-200"
-                  }
-                >
-                  {product.tierLabel}
-                </span>
+                {labels.viewAllProducts}
+                <ArrowUpRight aria-hidden="true" size={15} className={flipInRtl} />
               </Link>
-            ))}
+            </div>
             {navigation.pages.map((page) => (
               <Link
                 key={page.href}
@@ -141,7 +195,7 @@ export function MobileNavigation({
             asChild
             variant="gradient"
             size="lg"
-            className="mt-auto w-full"
+            className="mt-auto w-full shrink-0"
           >
             <Link href={navigation.contactHref} onClick={() => setOpen(false)}>
               {labels.talkToTeam}{" "}

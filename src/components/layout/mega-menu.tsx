@@ -4,7 +4,14 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 
 import { useHoverMenu } from "@/components/layout/use-hover-menu";
 import { cn, flipInRtl } from "@/lib/utils";
@@ -24,6 +31,7 @@ export function MegaMenu({ trigger, children }: MegaMenuProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   const hover = useHoverMenu(detailsRef);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     detailsRef.current?.removeAttribute("open");
@@ -58,15 +66,30 @@ export function MegaMenu({ trigger, children }: MegaMenuProps) {
     }
   }
 
+  // ArrowDown on the trigger opens the panel and moves focus into it.
+  function handleSummaryKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key !== "ArrowDown") return;
+    event.preventDefault();
+    const menu = detailsRef.current;
+    if (!menu) return;
+    menu.open = true;
+    menu
+      .querySelector<HTMLElement>("input, button, a[href]")
+      ?.focus({ preventScroll: true });
+  }
+
   return (
     <details
       ref={detailsRef}
       className="group"
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
       onPointerEnter={hover.onPointerEnter}
       onPointerLeave={hover.onPointerLeave}
     >
       <summary
+        aria-expanded={expanded}
         onClick={hover.onSummaryClick}
+        onKeyDown={handleSummaryKeyDown}
         className="hover:text-navy flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-[13px] font-medium whitespace-nowrap text-slate-600 transition-colors group-open:bg-slate-100 hover:bg-slate-100 dark:group-open:bg-white/10 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
       >
         {trigger}

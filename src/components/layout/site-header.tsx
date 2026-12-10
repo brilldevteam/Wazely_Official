@@ -42,8 +42,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           <ProductMenu
             products={navigation.products}
+            categories={navigation.productCategories}
             viewAllHref={navigation.productsHref}
-            pricingHref={navigation.pricingHref}
             labels={layout.productMenu}
           />
           <Link href={pricing.href} className={navLinkClass}>

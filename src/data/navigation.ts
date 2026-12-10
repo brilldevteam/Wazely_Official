@@ -1,3 +1,11 @@
+import {
+  catalogCategories,
+  catalogProducts,
+  type CatalogAccent,
+  type CatalogCategoryKey,
+  type CatalogIcon,
+  type CatalogProduct,
+} from "@/data/product-catalog";
 import { siteConfig } from "@/data/site";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -7,36 +15,6 @@ import { getDictionary } from "@/i18n/dictionaries";
  * copy lives in src/i18n/dictionaries/{en,ar}/layout.ts; getHeaderNavigation()
  * and getFooterNavigation() join the two and localize every internal path.
  */
-
-// Screenshot and background tint per product, for the header mega menu.
-// The tints match the product panels on the homepage.
-export const productNavigation = [
-  {
-    key: "crm",
-    tier: "pro",
-    href: "/crm",
-    image: { src: "/screenshots/crm-dashboard.png", width: 1672, height: 940 },
-    tint: "#eaf3ed",
-  },
-  {
-    key: "erp",
-    tier: "pro",
-    href: "/erp",
-    image: { src: "/screenshots/erp/dashboard.png", width: 1920, height: 950 },
-    tint: "#eef0f8",
-  },
-  {
-    key: "color",
-    tier: "free",
-    href: "https://color.wazely.io/",
-    image: {
-      src: "/screenshots/color-hero-light.png",
-      width: 1200,
-      height: 630,
-    },
-    tint: "#f2eaf7",
-  },
-] as const;
 
 export const navigation = [
   { key: "solutions", sectionId: "solutions" },
@@ -120,14 +98,25 @@ export type NavigationItem = { label: string; sectionId: string };
 type MenuImage = { src: string; width: number; height: number; alt: string };
 
 export type ProductLink = {
+  key: string;
   href: string;
   external: boolean;
   label: string;
   description: string;
+  category: CatalogCategoryKey;
+  icon: CatalogIcon;
+  accent: CatalogAccent;
   tier: "pro" | "free";
   tierLabel: string;
-  image: MenuImage;
-  tint: string;
+  status?: "new" | "soon";
+  statusLabel?: string;
+};
+
+export type ProductCategoryLink = {
+  key: CatalogCategoryKey;
+  icon: CatalogIcon;
+  label: string;
+  description: string;
 };
 
 export type KnowledgeBaseLink = {
@@ -144,16 +133,34 @@ export type FooterLink = { href: string; label: string };
 export function getHeaderNavigation(locale: Locale) {
   const { layout } = getDictionary(locale);
 
-  const products: ProductLink[] = productNavigation.map((product) => ({
-    href: localizePath(locale, product.href),
-    external: product.href.startsWith("http"),
-    label: layout.products[product.key].label,
-    description: layout.products[product.key].description,
-    tier: product.tier,
-    tierLabel: layout.tiers[product.tier],
-    image: { ...product.image, alt: layout.products[product.key].imageAlt },
-    tint: product.tint,
-  }));
+  const products: ProductLink[] = catalogProducts.map((entry) => {
+    // Widen the literal entry so optional fields like `status` type-check.
+    const product: CatalogProduct = entry;
+    const status = product.status;
+    return {
+      key: product.key,
+      href: localizePath(locale, product.href),
+      external: product.href.startsWith("http"),
+      label: layout.products[entry.key].label,
+      description: layout.products[entry.key].description,
+      category: product.category,
+      icon: product.icon,
+      accent: product.accent,
+      tier: product.tier,
+      tierLabel: layout.tiers[product.tier],
+      status,
+      statusLabel: status ? layout.badges[status] : undefined,
+    };
+  });
+
+  const productCategories: ProductCategoryLink[] = catalogCategories.map(
+    (category) => ({
+      key: category.key,
+      icon: category.icon,
+      label: layout.productCategories[category.key].label,
+      description: layout.productCategories[category.key].description,
+    }),
+  );
 
   const knowledgeBases: KnowledgeBaseLink[] = knowledgeBaseNavigation.map(
     (item) => ({
@@ -181,6 +188,7 @@ export function getHeaderNavigation(locale: Locale) {
 
   return {
     products,
+    productCategories,
     knowledgeBases,
     sections,
     pages,
