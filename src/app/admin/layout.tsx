@@ -8,6 +8,7 @@ import { fontVariables } from "@/app/fonts";
 /** Admin has its own <html>: no public header, footer, analytics or indexing. */
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s | Wazely Admin" },
+  icons: { icon: "/wazely-favicon.png", apple: "/wazely-favicon.png" },
   robots: { index: false, follow: false, nocache: true },
 };
 

@@ -73,7 +73,7 @@ export async function BlogPage({ locale }: { locale: Locale }) {
       <section className="section-space bg-soft">
         <div className="page-shell">
           {posts.length === 0 ? (
-            <div className="mx-auto max-w-2xl rounded-[28px] border border-slate-200 bg-white p-10 text-center shadow-[0_28px_75px_-52px_rgba(15,29,53,.55)]">
+            <div className="mx-auto max-w-2xl rounded-[28px] border border-slate-200 bg-white p-10 text-center">
               <div className="mx-auto flex size-13 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 dark:text-cyan-300">
                 <BookOpen aria-hidden="true" size={25} />
               </div>
@@ -100,7 +100,7 @@ export async function BlogPage({ locale }: { locale: Locale }) {
                 const href = localizePath(locale, `/blog/${post.slug}`);
                 return (
                   <li key={post.id} className="flex">
-                    <article className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_28px_75px_-52px_rgba(15,29,53,.55)] transition-shadow hover:shadow-[0_28px_75px_-40px_rgba(15,29,53,.6)]">
+                    <article className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-white">
                       {post.cover ? (
                         <Link
                           href={href}

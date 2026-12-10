@@ -22,6 +22,29 @@ const filters = [
 
 type FilterKey = (typeof filters)[number]["key"];
 
+const languages = [
+  { key: "en", label: "English" },
+  { key: "ar", label: "العربية (Arabic)" },
+] as const;
+
+type LangKey = (typeof languages)[number]["key"];
+
+const PAGE_SIZE = 10;
+
+/** 1 … 4 5 6 … 12 style page list. */
+function pageList(current: number, total: number): (number | "gap")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const keep = [...new Set([1, total, current - 1, current, current + 1])]
+    .filter((p) => p >= 1 && p <= total)
+    .sort((a, b) => a - b);
+  const out: (number | "gap")[] = [];
+  keep.forEach((p, i) => {
+    if (i > 0 && p - keep[i - 1] > 1) out.push("gap");
+    out.push(p);
+  });
+  return out;
+}
+
 function stateOf(post: AdminPostRow): PostState {
   if (post.is_live) return "live";
   return post.status === "published" ? "scheduled" : "draft";
@@ -40,7 +63,7 @@ function formatDate(date: Date | null): string {
 export default async function AdminHome({
   searchParams,
 }: {
-  searchParams: Promise<{ deleted?: string; status?: string; q?: string }>;
+  searchParams: Promise<{ deleted?: string; status?: string; q?: string; lang?: string; page?: string }>;
 }) {
   await requireAdmin();
   const [params, posts] = await Promise.all([searchParams, listAdminPosts()]);
@@ -49,27 +72,44 @@ export default async function AdminHome({
     ? (params.status as FilterKey)
     : "all";
   const q = (params.q ?? "").trim().slice(0, 80);
+  const lang: LangKey = params.lang === "ar" ? "ar" : "en";
 
-  const counts = { all: posts.length, live: 0, scheduled: 0, draft: 0 };
-  for (const post of posts) counts[stateOf(post)] += 1;
+  // Overall numbers for the cards at the top.
+  const totals = { all: posts.length, live: 0, scheduled: 0, draft: 0 };
+  for (const post of posts) totals[stateOf(post)] += 1;
 
-  const visible = posts.filter((post) => {
+  // Everything below works on the selected language only.
+  const langCount = { en: 0, ar: 0 };
+  for (const post of posts) langCount[post.language === "ar" ? "ar" : "en"] += 1;
+  const inLang = posts.filter((post) => (post.language === "ar" ? "ar" : "en") === lang);
+  const counts = { all: inLang.length, live: 0, scheduled: 0, draft: 0 };
+  for (const post of inLang) counts[stateOf(post)] += 1;
+
+  const matching = inLang.filter((post) => {
     if (active !== "all" && stateOf(post) !== active) return false;
     if (q && !`${post.title} ${post.slug}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
   });
+  const totalPages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+  const requested = Number.parseInt(params.page ?? "1", 10);
+  const page = Math.min(Math.max(Number.isFinite(requested) ? requested : 1, 1), totalPages);
+  const visible = matching.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const stats = [
-    { label: "Total posts", value: counts.all, tone: "text-slate-900" },
-    { label: "Live on website", value: counts.live, tone: "text-emerald-600" },
-    { label: "Scheduled", value: counts.scheduled, tone: "text-amber-600" },
-    { label: "Drafts", value: counts.draft, tone: "text-slate-500" },
+    { label: "Total posts", value: totals.all, tone: "text-slate-900" },
+    { label: "Live on website", value: totals.live, tone: "text-emerald-600" },
+    { label: "Scheduled", value: totals.scheduled, tone: "text-amber-600" },
+    { label: "Drafts", value: totals.draft, tone: "text-slate-500" },
   ];
 
-  const tabHref = (key: FilterKey) => {
+  const hrefFor = (next: { status?: FilterKey; lang?: LangKey; page?: number }) => {
+    const status = next.status ?? active;
+    const language = next.lang ?? lang;
     const search = new URLSearchParams();
-    if (key !== "all") search.set("status", key);
+    if (language !== "en") search.set("lang", language);
+    if (status !== "all") search.set("status", status);
     if (q) search.set("q", q);
+    if (next.page && next.page > 1) search.set("page", String(next.page));
     const query = search.toString();
     return query ? `/admin?${query}` : "/admin";
   };
@@ -103,12 +143,31 @@ export default async function AdminHome({
       </dl>
 
       <section className={`${card} mt-6 overflow-hidden`}>
+        <nav aria-label="Post language" className="flex gap-1 border-b border-slate-200 px-3 pt-2 sm:px-4">
+          {languages.map((l) => (
+            <Link
+              key={l.key}
+              href={hrefFor({ lang: l.key, page: 1 })}
+              aria-current={lang === l.key ? "page" : undefined}
+              className={`-mb-px flex h-10 items-center gap-2 border-b-2 px-3 text-sm font-semibold whitespace-nowrap transition-colors ${
+                lang === l.key
+                  ? "border-slate-900 text-slate-900"
+                  : "border-transparent text-slate-500 hover:text-slate-800"
+              }`}
+            >
+              {l.label}
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-600">
+                {langCount[l.key]}
+              </span>
+            </Link>
+          ))}
+        </nav>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-3 sm:px-4">
           <nav aria-label="Filter posts" className="flex gap-1 overflow-x-auto">
             {filters.map((filter) => (
               <Link
                 key={filter.key}
-                href={tabHref(filter.key)}
+                href={hrefFor({ status: filter.key, page: 1 })}
                 aria-current={active === filter.key ? "page" : undefined}
                 className={`flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   active === filter.key
@@ -125,6 +184,7 @@ export default async function AdminHome({
           </nav>
           <form action="/admin" className="relative w-full sm:w-64">
             {active !== "all" ? <input type="hidden" name="status" value={active} /> : null}
+            {lang !== "en" ? <input type="hidden" name="lang" value={lang} /> : null}
             <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
@@ -151,10 +211,10 @@ export default async function AdminHome({
               Write the first post
             </Link>
           </div>
-        ) : visible.length === 0 ? (
+        ) : matching.length === 0 ? (
           <p className="px-6 py-14 text-center text-sm text-slate-500">
             No posts match this filter.{" "}
-            <Link href="/admin" className="font-medium text-cyan-700 hover:underline">
+            <Link href={lang === "en" ? "/admin" : `/admin?lang=${lang}`} className="font-medium text-cyan-700 hover:underline">
               Clear filters
             </Link>
           </p>
@@ -205,6 +265,49 @@ export default async function AdminHome({
             })}
           </ul>
         )}
+
+        {totalPages > 1 ? (
+          <nav
+            aria-label="Pagination"
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-sm text-slate-600"
+          >
+            <p className="tabular-nums">
+              {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, matching.length)} of {matching.length}
+            </p>
+            <div className="flex items-center gap-1">
+              {page > 1 ? (
+                <Link href={hrefFor({ page: page - 1 })} className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-3 font-medium hover:bg-slate-100">
+                  Previous
+                </Link>
+              ) : (
+                <span className="inline-flex h-9 items-center rounded-lg border border-slate-200 px-3 text-slate-300">Previous</span>
+              )}
+              {pageList(page, totalPages).map((p, i) =>
+                p === "gap" ? (
+                  <span key={`gap-${i}`} aria-hidden="true" className="px-1 text-slate-400">…</span>
+                ) : (
+                  <Link
+                    key={p}
+                    href={hrefFor({ page: p })}
+                    aria-current={p === page ? "page" : undefined}
+                    className={`grid size-9 place-items-center rounded-lg font-medium tabular-nums ${
+                      p === page ? "bg-slate-900 text-white" : "hover:bg-slate-100"
+                    }`}
+                  >
+                    {p}
+                  </Link>
+                ),
+              )}
+              {page < totalPages ? (
+                <Link href={hrefFor({ page: page + 1 })} className="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-3 font-medium hover:bg-slate-100">
+                  Next
+                </Link>
+              ) : (
+                <span className="inline-flex h-9 items-center rounded-lg border border-slate-200 px-3 text-slate-300">Next</span>
+              )}
+            </div>
+          </nav>
+        ) : null}
       </section>
       <p className="mt-3 text-xs text-slate-400">All dates are Qatar time (UTC+3).</p>
     </>
