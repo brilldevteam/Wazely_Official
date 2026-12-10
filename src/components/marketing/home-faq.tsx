@@ -4,58 +4,60 @@ import { ArrowUpRight, BookOpen, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { faqItems, type FaqItem } from "@/data/faq";
-import { cn } from "@/lib/utils";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { cn, flipInRtl } from "@/lib/utils";
 
-type Filter = "All" | FaqItem["category"];
+type HomeFaqProps = {
+  copy: Dictionary["home"]["faq"];
+  /** Localized links (from localizePath on the server). */
+  knowledgeBaseHref: string;
+  contactHref: string;
+};
 
-const filters: Filter[] = [
-  "All",
-  ...Array.from(new Set(faqItems.map((item) => item.category))),
-];
-
-export function HomeFaq() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const [open, setOpen] = useState<string | null>(faqItems[0]?.question ?? null);
-  const items =
-    filter === "All"
-      ? faqItems
-      : faqItems.filter((item) => item.category === filter);
+export function HomeFaq({ copy, knowledgeBaseHref, contactHref }: HomeFaqProps) {
+  const faqItems = copy.items;
+  const categories = Array.from(new Set(faqItems.map((item) => item.category)));
+  // null means "All".
+  const [filter, setFilter] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(faqItems.length ? 0 : null);
+  const items = faqItems
+    .map((item, index) => ({ ...item, index }))
+    .filter((item) => filter === null || item.category === filter);
 
   return (
     <section id="resources" className="cl-section cl-faq-section" aria-labelledby="faq-heading">
       <div className="page-shell">
         <div className="cl-heading">
-          <p className="cl-eyebrow">FAQ</p>
-          <h2 id="faq-heading">Questions, answered</h2>
-          <p>The things teams usually ask before they start with Wazely.</p>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="faq-heading">{copy.heading}</h2>
+          <p>{copy.copy}</p>
         </div>
 
-        <div className="cl-faq-filters" role="group" aria-label="Filter questions">
-          {filters.map((name) => (
+        <div className="cl-faq-filters" role="group" aria-label={copy.filterLabel}>
+          {[null, ...categories].map((name) => (
             <button
-              key={name}
+              key={name ?? "all"}
               type="button"
               aria-pressed={filter === name}
               className={cn("cl-faq-filter", filter === name && "is-active")}
               onClick={() => setFilter(name)}
             >
-              {name}
+              {name ?? copy.all}
             </button>
           ))}
         </div>
 
         <div className="cl-faq-list">
           {items.map((item) => {
-            const isOpen = open === item.question;
-            const id = `faq-${item.question.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+            const isOpen = open === item.index;
+            const id = `faq-${item.index + 1}`;
             return (
-              <div key={item.question} className={cn("cl-faq-item", isOpen && "is-open")}>
+              <div key={item.index} className={cn("cl-faq-item", isOpen && "is-open")}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={id}
-                  onClick={() => setOpen(isOpen ? null : item.question)}
+                  onClick={() => setOpen(isOpen ? null : item.index)}
                 >
                   <span>{item.question}</span>
                   <span className="cl-faq-icon" aria-hidden="true">
@@ -72,15 +74,15 @@ export function HomeFaq() {
 
         <div className="cl-faq-help">
           <div>
-            <h3>Still have a question?</h3>
-            <p>Our team can help you pick the right product and get set up.</p>
+            <h3>{copy.help.title}</h3>
+            <p>{copy.help.copy}</p>
           </div>
           <div className="cl-faq-help-actions">
-            <Link href="/knowledge-base" className="cl-btn cl-btn-light">
-              <BookOpen size={16} aria-hidden="true" /> Knowledge base
+            <Link href={knowledgeBaseHref} className="cl-btn cl-btn-light">
+              <BookOpen size={16} aria-hidden="true" /> {copy.help.knowledgeBase}
             </Link>
-            <Link href="#contact" className="cl-btn cl-btn-dark">
-              Talk to our team <ArrowUpRight size={16} aria-hidden="true" />
+            <Link href={contactHref} className="cl-btn cl-btn-dark">
+              {copy.help.talk} <ArrowUpRight size={16} aria-hidden="true" className={flipInRtl} />
             </Link>
           </div>
         </div>

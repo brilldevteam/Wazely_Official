@@ -22,7 +22,10 @@ export function BrowserFrame({
   sizes = "(max-width: 1024px) 94vw, 58vw",
 }: BrowserFrameProps) {
   return (
+    // Product screenshots show the left-to-right app UI, so the frame stays
+    // LTR on Arabic pages too.
     <figure
+      dir="ltr"
       className={cn(
         "browser-frame overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-[0_30px_80px_-35px_rgba(16,33,58,.38)]",
         className,

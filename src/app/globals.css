@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-brand), Inter, Arial, sans-serif;
+  --font-sans: var(--font-arabic), var(--font-brand), Inter, Arial, sans-serif;
   --color-navy: #0f1d35;
   --color-teal: #0a8f91;
   --color-soft: #f6f8fb;
@@ -27,7 +27,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--navy);
-  font-family: var(--font-brand), Inter, Arial, sans-serif;
+  font-family: var(--font-arabic), var(--font-brand), Inter, Arial, sans-serif;
   text-rendering: optimizeLegibility;
 }
 
@@ -1796,3 +1796,42 @@ body:has(.video-home) .site-header { position: sticky !important; top: 0 !import
 .dark .site-header .product-menu a:hover,
 .dark .site-header .wh-theme-toggle:hover,
 .dark .site-header button[aria-label="Open navigation menu"]:hover { background: #302540; }
+
+/* Contact form: sending + success animations. */
+.contact-spin { animation: contact-spin 0.8s linear infinite; }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+
+.contact-sending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: contact-sweep 1.2s ease-in-out infinite;
+}
+@keyframes contact-sweep { to { transform: translateX(100%); } }
+
+button:hover .contact-send-icon { transform: translate(2px, -2px); }
+.contact-send-icon { transition: transform 0.2s ease; }
+
+.contact-pop { animation: contact-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes contact-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.contact-check-ring { animation: contact-ring 0.6s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+@keyframes contact-ring { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.contact-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: contact-draw 0.45s 0.45s ease-out forwards;
+}
+@keyframes contact-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-sending::after,
+  .contact-pop,
+  .contact-check-ring { animation: none; }
+  .contact-check-path { animation: none; stroke-dashoffset: 0; }
+  .contact-spin { animation-duration: 2s; }
+}

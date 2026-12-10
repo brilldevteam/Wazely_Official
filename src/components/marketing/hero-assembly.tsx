@@ -130,7 +130,12 @@ const pieces: Piece[] = [
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
-export function HeroAssembly() {
+type HeroAssemblyProps = {
+  /** Localized alt text for the dashboard screenshot. */
+  imageAlt: string;
+};
+
+export function HeroAssembly({ imageAlt }: HeroAssemblyProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -190,8 +195,11 @@ export function HeroAssembly() {
   }, []);
 
   return (
+    // The screenshot shows the left-to-right app UI, so the visual stays LTR
+    // on Arabic pages too.
     <div
       ref={rootRef}
+      dir="ltr"
       className="hero-assembly relative mx-auto mt-14 max-w-[1280px] sm:mt-18"
     >
       <div className="hero-halo" aria-hidden="true" />
@@ -212,7 +220,7 @@ export function HeroAssembly() {
           <div className="overflow-hidden rounded-b-[17px]">
             <Image
               src="/screenshots/crm-dashboard-base.png"
-              alt="Wazely CRM dashboard showing customer and campaign activity"
+              alt={imageAlt}
               width={IMG_W}
               height={IMG_H}
               priority

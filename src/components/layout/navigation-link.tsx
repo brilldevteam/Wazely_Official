@@ -4,22 +4,29 @@ import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 
 import type { NavigationItem } from "@/data/navigation";
+import { localizePath, type Locale } from "@/i18n/config";
 
 type NavigationLinkProps = {
   item: NavigationItem;
+  locale: Locale;
   className: string;
   onSelect?: () => void;
 };
 
 export function NavigationLink({
   item,
+  locale,
   className,
   onSelect,
 }: NavigationLinkProps) {
   const pathname = usePathname();
-  const isHomepage = pathname === "/";
+  const isHomepage = pathname === localizePath(locale, "/");
   const sectionId = item.sectionId;
-  const href = `${isHomepage ? "" : "/"}#${sectionId}`;
+  // On the homepage the link scrolls in place; elsewhere it points at the
+  // section on the homepage of the same language ("/#about", "/ar#about").
+  const href = isHomepage
+    ? `#${sectionId}`
+    : localizePath(locale, `/#${sectionId}`);
 
   function handleSectionClick(event: MouseEvent<HTMLAnchorElement>) {
     if (!isHomepage) {

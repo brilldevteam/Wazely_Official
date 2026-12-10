@@ -1,0 +1,43 @@
+/*
+ * Right-to-left overrides for the layout area. Scope every rule to
+ * [dir="rtl"] so the English pages are unchanged.
+ */
+
+/* Mobile navigation sheet: it sits on the inline-end edge (the left on RTL
+   pages, via inset-e-0), so it must slide in from and out to the left. The
+   shared slide-in/slide-out keyframes in globals.css move to the right. */
+@keyframes wz-rtl-sheet-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wz-rtl-sheet-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+[dir="rtl"] .theme-sheet.animate-slide-in {
+  animation-name: wz-rtl-sheet-in;
+}
+
+[dir="rtl"] .theme-sheet.animate-slide-out {
+  animation-name: wz-rtl-sheet-out;
+}
+
+/* globals.css colours the dark-mode menu button through its English
+   aria-label; match it on Arabic pages through a data attribute instead. */
+[dir="rtl"].dark .site-header button[data-menu-trigger] {
+  color: #f7fbf8;
+}
+
+[dir="rtl"].dark .site-header button[data-menu-trigger]:hover {
+  background: #302540;
+}

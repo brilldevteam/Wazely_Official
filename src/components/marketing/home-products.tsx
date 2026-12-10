@@ -20,11 +20,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
-import { products as productData } from "@/data/products";
+import type { Product } from "@/data/products";
 import { siteConfig } from "@/data/site";
+import { format, localizePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { flipInRtl } from "@/lib/utils";
 
 // Homepage sections that follow iqonic.tech's order, drawn in the Clario
 // visual style. Every product claim comes from data already on the site.
+// The copy lives in the `home` dictionary; each section takes its slice.
+
+type HomeCopy = Dictionary["home"];
 
 const integrations = [
   { name: "WhatsApp", slug: "whatsapp" },
@@ -36,11 +42,11 @@ const integrations = [
 ] as const;
 
 /* Trust strip (iqonic: ratings + client logos; Wazely: integrations). */
-export function HomeTrustStrip() {
+export function HomeTrustStrip({ copy }: { copy: HomeCopy["trust"] }) {
   return (
-    <section className="cl-strip" aria-label="Works with the tools your team already uses">
+    <section className="cl-strip" aria-label={copy.label}>
       <div className="page-shell">
-        <p>Works with the tools your team already uses</p>
+        <p>{copy.label}</p>
         <ul>
           {integrations.map((item) => (
             <li key={item.slug}>
@@ -61,33 +67,25 @@ export function HomeTrustStrip() {
   );
 }
 
-const summaries: Record<string, string> = {
-  crm: "WhatsApp conversations, contacts, campaigns and automation for customer-facing teams.",
-  erp: "Quotes, invoices, payments, purchases and accounts for everyday operations.",
-  color: "AI brand color palettes with contrast checks and ready-to-use exports.",
+type HomeIntroProps = {
+  locale: Locale;
+  copy: HomeCopy["intro"];
+  products: readonly Product[];
 };
 
-const products = productData.map((product) => ({
-  ...product,
-  summary: summaries[product.slug],
-}));
-
 /* Intro statement (iqonic: "Your AI-enabled tech partner"). */
-export function HomeIntro() {
+export function HomeIntro({ locale, copy, products }: HomeIntroProps) {
   return (
     <section id="about" className="cl-intro" aria-labelledby="intro-heading">
       <div className="page-shell">
         <ScrollReveal className="cl-heading cl-intro-inner">
-          <p className="cl-eyebrow">About Wazely</p>
-          <h2 id="intro-heading">
-            We are a software company building focused products for growing
-            businesses across the GCC, one everyday problem at a time.
-          </h2>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="intro-heading">{copy.heading}</h2>
         </ScrollReveal>
         <div id="products" className="cl-family">
           {products.map((product) => (
             <ScrollReveal key={product.slug} className="cl-family-card">
-              <Link href={product.href} className="cl-family-link">
+              <Link href={localizePath(locale, product.href)} className="cl-family-link">
                 <div className="cl-family-shot">
                   <Image
                     src={product.image}
@@ -105,13 +103,13 @@ export function HomeIntro() {
                         product.tier === "Free" ? "cl-tier cl-tier-free" : "cl-tier"
                       }
                     >
-                      {product.tier}
+                      {copy.tiers[product.tier]}
                     </span>
                   </div>
                   <p className="cl-family-category">{product.category}</p>
-                  <p>{product.summary}</p>
+                  <p>{copy.summaries[product.slug]}</p>
                   <span className="cl-family-cta">
-                    {product.cta} <ArrowUpRight size={15} aria-hidden="true" />
+                    {product.cta} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
                   </span>
                 </div>
               </Link>
@@ -122,13 +120,10 @@ export function HomeIntro() {
               <span className="cl-feature-icon">
                 <Plus size={20} strokeWidth={1.8} aria-hidden="true" />
               </span>
-              <h3>More products on the way</h3>
-              <p>
-                We are building the next focused tools in the Wazely family.
-                Tell us what your business needs.
-              </p>
-              <Link href="#contact" className="cl-text-link">
-                Share what you need <ArrowUpRight size={15} aria-hidden="true" />
+              <h3>{copy.next.title}</h3>
+              <p>{copy.next.copy}</p>
+              <Link href={localizePath(locale, "#contact")} className="cl-text-link">
+                {copy.next.cta} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
               </Link>
             </div>
           </ScrollReveal>
@@ -141,43 +136,38 @@ export function HomeIntro() {
 
 /* AI approach (iqonic: "Our AI-first delivery model"). Features from the
    site's own pricing and product data; the ERP has no AI claims. */
-const aiFeatures = [
-  { icon: Bot, product: "Wazely CRM", title: "AI agent", copy: "An AI agent inside Wazely CRM that helps your team handle customer conversations." },
-  { icon: BrainCircuit, product: "Wazely CRM", title: "Chat that knows your business", copy: "OpenAI-powered chat that uses your own business data, plus a ChatGPT integration." },
-  { icon: Mic, product: "Wazely CRM", title: "Text and voice conversation AI", copy: "Handle customer conversations in both text and voice." },
-  { icon: Palette, product: "Wazely Color", title: "AI color palettes", copy: "Describe your brand in a sentence and get a palette that is ready to use." },
-] as const;
+/* Icons in the same order as `home.ai.features`. */
+const aiIcons = [Bot, BrainCircuit, Mic, Palette] as const;
 
-export function HomeAi() {
+export function HomeAi({ locale, copy }: { locale: Locale; copy: HomeCopy["ai"] }) {
   return (
     <section id="ai" className="cl-section cl-ai-section" aria-labelledby="ai-heading">
       <div className="page-shell cl-ai">
         <ScrollReveal className="cl-ai-intro">
-          <p className="cl-eyebrow">Our approach to AI</p>
-          <h2 id="ai-heading">AI where it saves your team time</h2>
-          <p>
-            We add AI to Wazely products when it removes real work, like
-            helping with customer conversations or turning a short brief into
-            a brand palette. Your team stays in charge of the decisions.
-          </p>
-          <Link href="#contact" className="cl-text-link">
-            Ask us about AI for your team{" "}
-            <ArrowUpRight size={15} aria-hidden="true" />
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="ai-heading">{copy.heading}</h2>
+          <p>{copy.copy}</p>
+          <Link href={localizePath(locale, "#contact")} className="cl-text-link">
+            {copy.cta}{" "}
+            <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
           </Link>
         </ScrollReveal>
         <div className="cl-ai-grid">
-          {aiFeatures.map(({ icon: Icon, product, title, copy }) => (
-            <ScrollReveal key={title} className="cl-ai-card">
-              <div className="cl-ai-card-top">
-                <span className="cl-feature-icon">
-                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <span className="cl-cap-tag">{product}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </ScrollReveal>
-          ))}
+          {copy.features.map(({ product, title, copy: text }, index) => {
+            const Icon = aiIcons[index % aiIcons.length];
+            return (
+              <ScrollReveal key={title} className="cl-ai-card">
+                <div className="cl-ai-card-top">
+                  <span className="cl-feature-icon">
+                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <span className="cl-cap-tag">{product}</span>
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -221,49 +211,56 @@ export function HomeFreeTool() {
 }
 
 /* Numbered cards + CTA (iqonic: services 01-06 + "Let's build"). */
-const capabilities = [
-  { icon: MessagesSquare, tag: "CRM", title: "Shared WhatsApp inbox", copy: "Reply from one business number, with full customer history.", href: "/crm" },
-  { icon: Send, tag: "CRM", title: "Broadcast campaigns", copy: "Send approved templates and track delivery and reads.", href: "/crm" },
-  { icon: Workflow, tag: "CRM", title: "Chatbot automation", copy: "Build flows and auto-replies visually, without code.", href: "/crm" },
-  { icon: ReceiptText, tag: "ERP", title: "Quotes and invoices", copy: "Convert an accepted quote into an invoice in one step.", href: "/erp" },
-  { icon: Wallet, tag: "ERP", title: "Payments and accounts", copy: "Customer and vendor payments update your books.", href: "/erp" },
-  { icon: ShieldCheck, tag: "CRM + ERP", title: "Roles and permissions", copy: "Decide who can view, create, update or manage.", href: "/knowledge-base" },
+/* Icons and links in the same order as `home.capabilities.items`. */
+const capabilityLinks = [
+  { icon: MessagesSquare, href: "/crm" },
+  { icon: Send, href: "/crm" },
+  { icon: Workflow, href: "/crm" },
+  { icon: ReceiptText, href: "/erp" },
+  { icon: Wallet, href: "/erp" },
+  { icon: ShieldCheck, href: "/knowledge-base" },
 ] as const;
 
-export function HomeCapabilities() {
+export function HomeCapabilities({
+  locale,
+  copy,
+}: {
+  locale: Locale;
+  copy: HomeCopy["capabilities"];
+}) {
   return (
     <section id="capabilities" className="cl-section" aria-labelledby="capabilities-heading">
       <div className="page-shell">
         <ScrollReveal className="cl-heading">
-          <p className="cl-eyebrow">What you can do today</p>
-          <h2 id="capabilities-heading">Capabilities across our products</h2>
-          <p>
-            A few of the things teams already do with Wazely, with more added
-            as our product family grows.
-          </p>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="capabilities-heading">{copy.heading}</h2>
+          <p>{copy.copy}</p>
         </ScrollReveal>
         <div className="cl-cap-grid">
-          {capabilities.map(({ icon: Icon, tag, title, copy, href }, index) => (
-            <ScrollReveal key={title} className="cl-cap">
-              <div className="cl-cap-top">
-                <span className="cl-cap-num">{String(index + 1).padStart(2, "0")}</span>
-                <span className="cl-cap-tag">{tag}</span>
-              </div>
-              <span className="cl-feature-icon">
-                <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-              <Link href={href} className="cl-text-link">
-                Learn more <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </ScrollReveal>
-          ))}
+          {copy.items.map(({ tag, title, copy: text }, index) => {
+            const { icon: Icon, href } = capabilityLinks[index % capabilityLinks.length];
+            return (
+              <ScrollReveal key={title} className="cl-cap">
+                <div className="cl-cap-top">
+                  <span className="cl-cap-num">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="cl-cap-tag">{tag}</span>
+                </div>
+                <span className="cl-feature-icon">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link href={localizePath(locale, href)} className="cl-text-link">
+                  {format(copy.learnMore, { title })} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
+                </Link>
+              </ScrollReveal>
+            );
+          })}
         </div>
         <div className="cl-banner cl-tone-color">
-          <p>Not sure which Wazely product fits? We&rsquo;ll help you choose.</p>
-          <Link href="#contact" className="cl-btn cl-btn-dark">
-            Talk to our team <ArrowUpRight size={16} aria-hidden="true" />
+          <p>{copy.banner}</p>
+          <Link href={localizePath(locale, "#contact")} className="cl-btn cl-btn-dark">
+            {copy.bannerCta} <ArrowUpRight size={16} aria-hidden="true" className={flipInRtl} />
           </Link>
         </div>
       </div>
@@ -273,28 +270,21 @@ export function HomeCapabilities() {
 
 /* Step-by-step model (iqonic: "Our AI-first delivery model"):
    how working with Wazely goes, for any product in the family. */
-const process = [
-  { title: "Choose a product", copy: "Start with the Wazely product that fits the work in front of you." },
-  { title: "Set up your workspace", copy: "Add your business details and the way your team works." },
-  { title: "Invite your team", copy: "Bring teammates in and choose what each person can see and do." },
-  { title: "Connect your tools", copy: "Link the channels and apps you already use, like WhatsApp." },
-  { title: "Learn as you go", copy: "Step-by-step guides in the knowledge base cover setup and daily work." },
-  { title: "Grow with Wazely", copy: "Add more Wazely products as your business and our family grow." },
-] as const;
-
-export function HomeProcess() {
+export function HomeProcess({ copy }: { copy: HomeCopy["process"] }) {
   return (
     <section id="how-it-works" className="cl-section cl-process-section" aria-labelledby="process-heading">
       <div className="page-shell">
         <ScrollReveal className="cl-heading">
-          <p className="cl-eyebrow">How it works</p>
-          <h2 id="process-heading">Getting started with Wazely</h2>
-          <p>The same simple path for every product in the Wazely family.</p>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="process-heading">{copy.heading}</h2>
+          <p>{copy.copy}</p>
         </ScrollReveal>
         <ol className="cl-process">
-          {process.map((step, index) => (
+          {copy.steps.map((step, index) => (
             <li key={step.title}>
-              <span className="cl-process-step">Step {index + 1}</span>
+              <span className="cl-process-step">
+                {format(copy.stepLabel, { number: index + 1 })}
+              </span>
               <h3>{step.title}</h3>
               <p>{step.copy}</p>
             </li>
@@ -306,42 +296,29 @@ export function HomeProcess() {
 }
 
 /* Story block + CTA (iqonic: "Listen..." founder story). */
-const teamQuestions = [
-  { initials: "OM", name: "Omar", text: "Who replied to the customer from yesterday?" },
-  { initials: "LA", name: "Layla", text: "Which version of the quote is the final one?" },
-  { initials: "YK", name: "Yusuf", text: "Has invoice 1042 been paid yet?" },
-] as const;
-
-export function HomeStory() {
+export function HomeStory({ locale, copy }: { locale: Locale; copy: HomeCopy["story"] }) {
   return (
     <section className="cl-section cl-story-section" aria-labelledby="story-heading">
       <div className="page-shell cl-story">
         <ScrollReveal className="cl-story-copy">
-          <p className="cl-eyebrow">Sound familiar?</p>
-          <h2 id="story-heading">
-            When work is spread across apps, your team spends the day asking
-            where things are
-          </h2>
-          <p>
-            Contacts in one app, invoices in another, customer chats on
-            personal phones. Wazely keeps conversations, quotes and payments
-            in one place, so the answer is already on screen.
-          </p>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="story-heading">{copy.heading}</h2>
+          <p>{copy.copy}</p>
           <div className="cl-story-actions">
-            <Link href="#contact" className="cl-btn cl-btn-dark">
-              Book a free call <ArrowUpRight size={16} aria-hidden="true" />
+            <Link href={localizePath(locale, "#contact")} className="cl-btn cl-btn-dark">
+              {copy.primary} <ArrowUpRight size={16} aria-hidden="true" className={flipInRtl} />
             </Link>
             <Link href={siteConfig.demoUrl} className="cl-text-link">
-              Try the demo <ArrowUpRight size={15} aria-hidden="true" />
+              {copy.secondary} <ArrowUpRight size={15} aria-hidden="true" className={flipInRtl} />
             </Link>
           </div>
         </ScrollReveal>
         <ScrollReveal className="cl-story-visual">
           <p className="cl-story-label" aria-hidden="true">
-            Team chat · today
+            {copy.chatLabel}
           </p>
-          <ul aria-label="Typical questions from a team using scattered tools">
-            {teamQuestions.map((q) => (
+          <ul aria-label={copy.listLabel}>
+            {copy.questions.map((q) => (
               <li key={q.name}>
                 <span className="cl-avatar" aria-hidden="true">{q.initials}</span>
                 <div>
@@ -353,7 +330,7 @@ export function HomeStory() {
           </ul>
           <div className="cl-story-answer">
             <span className="cl-story-logo" aria-hidden="true">W</span>
-            <p>With Wazely, each answer is one click away.</p>
+            <p>{copy.answer}</p>
           </div>
         </ScrollReveal>
       </div>
@@ -362,35 +339,35 @@ export function HomeStory() {
 }
 
 /* Who it's for (iqonic: case studies; Wazely has no clients to show yet). */
-const audiences = [
-  { icon: ShoppingBag, title: "Retail and e-commerce", copy: "Answer product questions on WhatsApp, send catalog broadcasts and connect your Shopify store.", tags: ["CRM", "Campaigns"] },
-  { icon: Wrench, title: "Service businesses", copy: "Take bookings over WhatsApp, follow up automatically and invoice when the job is done.", tags: ["CRM", "ERP"] },
-  { icon: Truck, title: "Trading and distribution", copy: "Raise purchase orders, track stock across warehouses and keep vendor payments in order.", tags: ["ERP", "Reports"] },
-] as const;
+/* Icons in the same order as `home.audience.items`. */
+const audienceIcons = [ShoppingBag, Wrench, Truck] as const;
 
-export function HomeAudience() {
+export function HomeAudience({ copy }: { copy: HomeCopy["audience"] }) {
   return (
     <section className="cl-section cl-audience-section" aria-labelledby="audience-heading">
       <div className="page-shell">
         <ScrollReveal className="cl-heading">
-          <p className="cl-eyebrow">Who it&rsquo;s for</p>
-          <h2 id="audience-heading">Built for the way GCC teams work</h2>
+          <p className="cl-eyebrow">{copy.eyebrow}</p>
+          <h2 id="audience-heading">{copy.heading}</h2>
         </ScrollReveal>
         <div className="cl-audience">
-          {audiences.map(({ icon: Icon, title, copy, tags }) => (
-            <ScrollReveal key={title} className="cl-audience-card">
-              <span className="cl-feature-icon">
-                <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-              <div className="cl-audience-tags">
-                {tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </ScrollReveal>
-          ))}
+          {copy.items.map(({ title, copy: text, tags }, index) => {
+            const Icon = audienceIcons[index % audienceIcons.length];
+            return (
+              <ScrollReveal key={title} className="cl-audience-card">
+                <span className="cl-feature-icon">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <div className="cl-audience-tags">
+                  {tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

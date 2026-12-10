@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Blog at `/blog` and `/ar/blog` with article pages, managed from a built-in
+  admin panel at `/admin` (email and password sign-in, server-side sessions,
+  sign-in throttling, password change, image uploads, draft / publish /
+  schedule, English and Arabic posts with hreflang linking). Articles live in
+  PostgreSQL; publishing updates the site immediately. Includes SEO metadata,
+  BlogPosting structured data, sitemap and `llms.txt` entries, and security
+  headers site-wide. Setup guide: `docs/blog-admin.md`.
 - Flaticon animated icons for the homepage hero, with visible author credit and
   static alternatives for visitors who prefer reduced motion.
 - A redesigned homepage with solution stories for CRM, ERP, and Wazely Color,
