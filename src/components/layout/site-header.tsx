@@ -28,7 +28,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-      <div className="page-shell flex h-18 items-center justify-between gap-6">
+      <div className="page-shell flex h-18 items-center justify-between gap-2 sm:gap-6">
         <Link
           href={localizePath(locale, "/")}
           aria-label={common.homeLabel}
@@ -64,10 +64,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             {contact.label}
           </Link>
         </nav>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <LanguageSwitcher
             {...languageSwitch}
-            className="wh-theme-toggle inline-flex min-h-11"
+            className="wh-theme-toggle inline-flex min-h-11 max-[359px]:hidden"
           />
           <ThemeToggle
             className="wh-theme-toggle hidden lg:inline-flex"

@@ -40,6 +40,11 @@ export default function config(phase: string): NextConfig {
     experimental: {
       globalNotFound: true,
     },
+    images: {
+      // AVIF first, WebP as fallback. Source screenshots are large PNGs; the
+      // optimizer serves the smaller format each browser supports.
+      formats: ["image/avif", "image/webp"],
+    },
     async headers() {
       return [
         {
@@ -73,6 +78,12 @@ export default function config(phase: string): NextConfig {
         // English lives at the root; /en/... is never a second copy of it.
         { source: "/en", destination: "/", permanent: true },
         { source: "/en/:path*", destination: "/:path*", permanent: true },
+        // Legacy URL from the previous site that search engines may still
+        // list. The homepage is its direct equivalent. Other retired URLs
+        // (/wishlist, the Coming Soon page) have no equivalent, so they stay
+        // 404 rather than being redirected to the homepage.
+        { source: "/home", destination: "/", permanent: true },
+        { source: "/ar/home", destination: "/ar", permanent: true },
       ];
     },
   };
