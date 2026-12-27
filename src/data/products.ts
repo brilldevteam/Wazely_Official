@@ -1,11 +1,12 @@
+import { printDeskUrl } from "@/data/product-catalog";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 
-export type ProductSlug = "crm" | "erp" | "color";
+export type ProductSlug = "crm" | "erp" | "color" | "printdesk";
 
 type ProductBase = {
   slug: ProductSlug;
   name: string;
-  tier: "Pro" | "Free";
+  tier?: "Pro" | "Free";
   available: boolean;
   /** Locale-neutral path or external URL. */
   href: string;
@@ -50,6 +51,16 @@ const productBases: ProductBase[] = [
     image: "/screenshots/color-hero-light.png",
     imageWidth: 1200,
     imageHeight: 630,
+  },
+  {
+    slug: "printdesk",
+    name: "PrintDesk",
+    available: true,
+    href: printDeskUrl,
+    appUrl: printDeskUrl,
+    image: "/screenshots/printdesk.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
   },
 ];
 

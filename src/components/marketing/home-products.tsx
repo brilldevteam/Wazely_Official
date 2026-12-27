@@ -98,6 +98,7 @@ export function HomeIntro({ locale, copy, products }: HomeIntroProps) {
                 <div className="cl-family-body">
                   <div className="cl-family-title">
                     <h3>{product.name}</h3>
+                    {product.tier ? (
                     <span
                       className={
                         product.tier === "Free" ? "cl-tier cl-tier-free" : "cl-tier"
@@ -105,6 +106,7 @@ export function HomeIntro({ locale, copy, products }: HomeIntroProps) {
                     >
                       {copy.tiers[product.tier]}
                     </span>
+                    ) : null}
                   </div>
                   <p className="cl-family-category">{product.category}</p>
                   <p>{copy.summaries[product.slug]}</p>

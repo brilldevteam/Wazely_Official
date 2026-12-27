@@ -17,6 +17,7 @@ const enHome = {
     heading:
       "We are a software company building focused products for growing businesses across the GCC, one everyday problem at a time.",
     summaries: {
+      printdesk: "Calculate print costs, send quotes and invoices, track production, and sell through your own online shop.",
       crm: "WhatsApp conversations, contacts, campaigns and automation for customer-facing teams.",
       erp: "Quotes, invoices, payments, purchases and accounts for everyday operations.",
       color:

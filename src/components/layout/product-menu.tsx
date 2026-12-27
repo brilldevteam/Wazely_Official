@@ -65,6 +65,7 @@ type Selection = "all" | ProductCategoryLink["key"];
 export function ProductBadges({ product }: { product: ProductLink }) {
   return (
     <>
+      {product.tierLabel ? (
       <span
         className={cn(
           "rounded-full px-2 py-0.5 text-[10px] font-semibold",
@@ -75,6 +76,7 @@ export function ProductBadges({ product }: { product: ProductLink }) {
       >
         {product.tierLabel}
       </span>
+      ) : null}
       {product.statusLabel ? (
         <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-white/25 dark:text-slate-300">
           {product.statusLabel}

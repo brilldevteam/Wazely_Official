@@ -16,6 +16,14 @@ const arProduct: Dictionary["product"] = {
   },
 
   products: {
+    printdesk: {
+      category: "إدارة الطباعة ثلاثية الأبعاد",
+      status: "متاح الآن",
+      description: "احسب تكاليف الطباعة، وأرسل عروض الأسعار والفواتير، وتابع الإنتاج، وبِع عبر متجرك الإلكتروني.",
+      cta: "افتح PrintDesk",
+      imageAlt: "",
+      capabilities: ["تكاليف الطباعة", "عروض الأسعار والفواتير", "الإنتاج", "المتجر الإلكتروني"],
+    },
     crm: {
       category: "علاقات العملاء",
       status: "متاح الآن",

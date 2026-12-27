@@ -1,6 +1,7 @@
 import {
   catalogCategories,
   catalogProducts,
+  printDeskUrl,
   type CatalogAccent,
   type CatalogCategoryKey,
   type CatalogIcon,
@@ -52,6 +53,7 @@ export const footerGroups = [
       { key: "crm", href: "/crm" },
       { key: "erp", href: "/erp" },
       { key: "color", href: siteConfig.colorUrl },
+      { key: "printdesk", href: printDeskUrl },
       { key: "pricing", href: "/pricing" },
     ],
   },
@@ -106,8 +108,8 @@ export type ProductLink = {
   category: CatalogCategoryKey;
   icon: CatalogIcon;
   accent: CatalogAccent;
-  tier: "pro" | "free";
-  tierLabel: string;
+  tier?: "pro" | "free";
+  tierLabel?: string;
   status?: "new" | "soon";
   statusLabel?: string;
 };
@@ -147,7 +149,7 @@ export function getHeaderNavigation(locale: Locale) {
       icon: product.icon,
       accent: product.accent,
       tier: product.tier,
-      tierLabel: layout.tiers[product.tier],
+      tierLabel: product.tier ? layout.tiers[product.tier] : undefined,
       status,
       statusLabel: status ? layout.badges[status] : undefined,
     };

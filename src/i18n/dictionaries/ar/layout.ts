@@ -65,6 +65,7 @@ const arLayout: Dictionary["layout"] = {
     free: "مجاني",
   },
   products: {
+    printdesk: { label: "PrintDesk", description: "حساب تكاليف الطباعة وإعداد عروض الأسعار والفواتير وتتبع الطلبات لشركات الطباعة ثلاثية الأبعاد." },
     crm: {
       label: "Wazely CRM",
       description: "محادثات العملاء والحملات والأتمتة",
@@ -125,6 +126,7 @@ const arLayout: Dictionary["layout"] = {
       crm: "Wazely CRM",
       erp: "Wazely ERP",
       color: "Wazely Color",
+      printdesk: "PrintDesk",
       customerConversations: "محادثات العملاء",
       businessOperations: "عمليات الأعمال",
       brandAndDesign: "العلامة التجارية والتصميم",

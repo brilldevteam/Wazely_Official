@@ -64,6 +64,7 @@ const enLayout = {
     free: "Free",
   },
   products: {
+    printdesk: { label: "PrintDesk", description: "Costing, quotes, invoices, and order tracking for 3D printing businesses." },
     crm: {
       label: "Wazely CRM",
       description: "Customer conversations, campaigns, and automation",
@@ -123,6 +124,7 @@ const enLayout = {
       crm: "Wazely CRM",
       erp: "Wazely ERP",
       color: "Wazely Color",
+      printdesk: "PrintDesk",
       customerConversations: "Customer conversations",
       businessOperations: "Business operations",
       brandAndDesign: "Brand and design",

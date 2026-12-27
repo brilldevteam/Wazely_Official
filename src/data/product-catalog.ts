@@ -30,13 +30,16 @@ export type CatalogProduct = {
   category: CatalogCategoryKey;
   /** Locale-neutral path, or an absolute URL for an external product. */
   href: string;
-  tier: "pro" | "free";
+  tier?: "pro" | "free";
   icon: CatalogIcon;
   accent: CatalogAccent;
   status?: "new" | "soon";
 };
 
+export const printDeskUrl = "https://printdesk.wazely.co/";
+
 export const catalogProducts = [
+  { key: "printdesk", category: "operations", href: printDeskUrl, icon: "operations", accent: "indigo", status: "new" },
   {
     key: "crm",
     category: "conversations",

@@ -11,6 +11,14 @@ const enProduct = {
   },
 
   products: {
+    printdesk: {
+      category: "3D printing operations",
+      status: "Available now",
+      description: "Calculate print costs, send quotes and invoices, track production, and sell through your own online shop.",
+      cta: "Open PrintDesk",
+      imageAlt: "",
+      capabilities: ["Print costing", "Quotes and invoices", "Production", "Online shop"],
+    },
     crm: {
       category: "Customer relationships",
       status: "Available now",
