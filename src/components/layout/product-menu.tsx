@@ -6,6 +6,7 @@ import {
   MessagesSquare,
   Palette,
   Search,
+  Sparkles,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -35,6 +36,7 @@ export type ProductMenuLabels = {
   trigger: string;
   viewAll: string;
   moreOnTheWay: string;
+  comingSoon: string;
   explore: string;
   open: string;
   allProducts: string;
@@ -303,11 +305,26 @@ export function ProductMenu({
                   </li>
                 );
               })}
+              {/* Placeholder for the next product. Names nothing, promises no date. */}
+              {searching ? null : (
+                <li className="flex">
+                  <div className="flex w-full flex-col rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 p-4 dark:border-white/20 dark:bg-white/5">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-slate-200/70 text-slate-500 dark:bg-white/10 dark:text-slate-300">
+                      <Sparkles aria-hidden="true" size={22} />
+                    </span>
+                    <span className="mt-3 flex flex-wrap items-center gap-2">
+                      <span className="text-[15px] font-semibold text-slate-900 dark:text-white">
+                        {labels.comingSoon}
+                      </span>
+                    </span>
+                    <span className="mt-1.5 block text-[13px] leading-6 text-slate-500 dark:text-slate-300">
+                      {labels.moreOnTheWay}
+                    </span>
+                  </div>
+                </li>
+              )}
             </ul>
           )}
-          <p className="mt-5 text-[12px] text-slate-500 dark:text-slate-400">
-            {labels.moreOnTheWay}
-          </p>
         </div>
       </div>
     </MegaMenu>

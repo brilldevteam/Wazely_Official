@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { BookDemoButton } from "@/components/marketing/book-demo-button";
 import { ScrollReveal } from "@/components/marketing/scroll-reveal";
-import type { PricingPlan } from "@/data/pricing";
+import { yearlyDiscountPercent, type PricingPlan } from "@/data/pricing";
 import { format } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
@@ -46,7 +46,7 @@ export function PricingSection({
           </div>
           <div className="rounded-2xl border border-cyan-200 bg-cyan-50 px-5 py-4 text-sm leading-6 text-slate-700">
             <strong className="text-navy block">{labels.billedMonthly}</strong>
-            {labels.yearlyDiscounts}
+            {format(labels.yearlyDiscounts, { percent: yearlyDiscountPercent })}
           </div>
         </ScrollReveal>
 

@@ -177,12 +177,11 @@ export function getHeaderNavigation(locale: Locale) {
     sectionId: item.sectionId,
   }));
 
-  // Plain page links shown in the header between the two menus.
+  // Plain page links shown in the header between the two menus. Only the
+  // main items live here; Blog and About are in the footer.
   const { common } = getDictionary(locale);
   const pages = [
     { href: localizePath(locale, "/pricing"), label: common.pageNames.pricing },
-    { href: localizePath(locale, "/blog"), label: common.pageNames.blog },
-    { href: localizePath(locale, "/about"), label: common.pageNames.about },
     { href: localizePath(locale, "/contact"), label: common.pageNames.contact },
   ];
 

@@ -6,7 +6,7 @@ type BrandLogoProps = {
 
 export function BrandLogo({ preload = false }: BrandLogoProps) {
   return (
-    <span className="relative block h-8 w-[162px]">
+    <span className="relative block h-8 w-[118px] min-[360px]:w-[128px] min-[400px]:w-[162px]">
       <Image
         src="/wazely-logo.svg"
         alt="Wazely"
